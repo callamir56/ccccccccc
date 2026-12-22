@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persian Vice — Character Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="hidden">
+        <div class="veil"></div>
+
+        <header class="studio-topbar">
+            <div class="brand">
+                <img class="brand-logo" src="img/persian-vice-logo.png" alt="Persian Vice">
+                <div class="brand-copy"><span>PERSIAN VICE</span><small>CHARACTER STUDIO</small></div>
+            </div>
+            <div class="topbar-tools">
+                <div class="gender-switch" aria-label="Character gender">
+                    <button data-gender="male" class="gbtn active" type="button">Male</button>
+                    <button data-gender="female" class="gbtn" type="button">Female</button>
+                </div>
+                <button id="randomizeBtn" class="randomize-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M17 7h3v3M17 17h3v-3M4 17h3l3-3M14 10l3-3"/></svg><span>Randomize</span></button>
+            </div>
+        </header>
+
+        <div class="camera-hitbox" id="cameraHitbox" aria-label="Drag to rotate the character; scroll to zoom"></div>
+
+        <section class="creator-dock" aria-label="Character settings">
+            <header class="dock-heading">
+                <div>
+                    <h1>Appearance</h1>
+                </div>
+            </header>
+
+            <nav class="category-rail" aria-label="Customization categories">
+                <ul class="cats" id="catList"></ul>
+            </nav>
+
+            <div class="controls" id="controls"></div>
+
+            <footer class="dock-foot">
+                <div class="dock-actions">
+                    <button id="cancelBtn" class="btn ghost" type="button">Cancel</button>
+                    <button id="saveBtn" class="btn primary" type="button"><span class="save-label">Save character</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+fx_version 'adamant'
+
+game 'gta5'
+description 'Saves/loads character appearances for ESX Legacy.'
+version '1.13.4'
+lua54 'yes'
+
+client_scripts {
+	'@es_extended/locale.lua',
+	'locales/*.lua',
+	'config.lua',
+	'client/main.lua'
+}
+
+shared_scripts {
+    'routes/session_store.js',
+    'client/utils/commands.js',
+    'helpers/functions.js'
+}

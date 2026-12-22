@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persian Vice — Create identity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="card" id="registerBox">
+        <aside class="intro">
+            <div class="brand"><img class="brand-logo" id="brandLogo" src="./img/persian-vice-logo.png?v=2" alt="Persian Vice logo"><span>Persian Vice</span></div>
+            <img class="character-art" id="characterArt" src="./img/registration-characters.png?v=2" alt="Two citizens of Persian Vice">
+        </aside>
+
+        <section class="form-area">
+            <div class="form-head"><strong>Personal details</strong><span class="form-accent" aria-hidden="true"></span></div>
+            <form id="identityForm" autocomplete="off">
+                <div class="grid two">
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>First name</span>
+                        <input id="firstname" required maxlength="16" placeholder="Your Name">
+                    </label>
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>Last name</span>
+                        <input id="lastname" required maxlength="16" placeholder="Last Name">
+                    </label>
+                </div>
+
+                <div class="grid two">
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Date of birth</span>
+                        <div class="date-fields">
+                            <select id="birthYear" required><option value="" selected disabled>Year</option></select>
+                            <select id="birthMonth" required><option value="" selected disabled>Month</option></select>
+                            <select id="birthDay" required><option value="" selected disabled>Day</option></select>
+                        </div>
+                    </label>
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M7 17l-2-2M10 14l-2-2M13 11l-2-2M16 8l-2-2"/></svg>Height</span>
+                        <span class="unit-input"><input id="height" type="number" min="50" max="250" required placeholder="180"></span>
+                    </label>
+                </div>
+
+                <div class="grid two">
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Gender</span>
+                        <select id="sex">
+                            <option value="m">Male</option>
+                            <option value="f">Female</option>
+                        </select>
+                    </label>
+                    <label><span class="label-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M10 18h4"/></svg>Phone number</span>
+                        <input id="phone" required maxlength="20" placeholder="09000000000">
+                    </label>
+                </div>
+
+                <button class="submit" type="submit"><span>Confirm identity</span><b aria-hidden="true">→</b></button>
+                <p class="notice">welcome to persian vice</p>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
