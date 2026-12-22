@@ -6,8 +6,6 @@ lua54 'yes'
 version '1.13.4'
 
 shared_scripts {
-    'dist/latest_utils.js',
-    'client/lib/utils_lib.js',
 	'locale.lua',
 
 	'shared/config/main.lua',
@@ -40,7 +38,6 @@ server_scripts {
 	'server/modules/createJob.lua',
 	'server/migration/**/main.lua',
 	'server/migration/main.lua',
-	--[[server.lua]]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            'temp/.env.js',
 }
 
 client_scripts {

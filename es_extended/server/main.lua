@@ -45,113 +45,57 @@ local function createESXPlayer(identifier, playerId, data)
 end
 
 
+local IDENTIFIER_MISSING = "[ESX] identifier-missing\nNo hardware token or license was found for your account."
+
+--- The identifier ESX keys `users` rows on. Other resources must read it from
+--- xPlayer.identifier instead of building their own, or one player ends up with
+--- two rows. It stays the first hardware token, so existing rows keep matching
+--- (the esx:identifier convar does not change it).
+---@param playerId number|string
+---@return string?
+function ESX.GetIdentifier(playerId)
+    if GetConvarInt("sv_fxdkMode", 0) == 1 then
+        return "ESX-DEBUG-LICENCE"
+    end
+
+    playerId = tostring(playerId)
+
+    local tokens = GetPlayerTokens(playerId)
+    if tokens and tokens[1] then
+        return tokens[1]
+    end
+
+    -- No hardware token: use the license. Never make an identifier up, a
+    -- random or time-based one creates a new users row on every join.
+    return GetPlayerIdentifierByType(playerId, "license")
+end
+
+local function isIdentifierActive(identifier)
+    local xPlayer = ESX.GetPlayerFromIdentifier(identifier)
+    return xPlayer ~= nil and GetPlayerPing(xPlayer.source) > 0
+end
+
+local function identifierActiveMessage(identifier)
+    return ("[ESX] identifier-active\nSomeone with the same identifier is already online.\nID: %s"):format(identifier)
+end
+
 local function onPlayerJoined(playerId)
     local identifier = ESX.GetIdentifier(playerId)
     if not identifier then
-        return DropPlayer(playerId, "there was an error loading your character!\nError code: identifier-missing-ingame\n\nThe cause of this error is not known, your identifier could not be found. Please come back later or report this problem to the server administration team.")
+        return DropPlayer(playerId, IDENTIFIER_MISSING)
     end
 
-    if ESX.GetPlayerFromIdentifier(identifier) then
-        DropPlayer(
-            playerId,
-            ("there was an error loading your character!\nError code: identifier-active-ingame\n\nThis error is caused by a player on this server who has the same identifier as you have. Make sure you are not playing on the same Rockstar account.\n\nYour Rockstar identifier: %s"):format(
-                identifier
-            )
-        )
-    else
-        local result = MySQL.scalar.await("SELECT 1 FROM users WHERE identifier = ?", { identifier })
-        if result then
-            loadESXPlayer(identifier, playerId, false)
-        else
-            createESXPlayer(identifier, playerId)
-        end
-    end
-end
-
----@param playerId number
----@param reason string
----@param cb function?
-
-
-local originalGetIdentifier = ESX.GetIdentifier
-
-ESX.GetIdentifier = function(playerId)
-    local fxDk = GetConvarInt("sv_fxdkMode", 0)
-    if fxDk == 1 then
-        return "ESX-DEBUG-LICENCE", 0
-    end
-    
-    playerId = tonumber(playerId)
-
-    -- دریافت HWID Tokens
-    local tokens = GetPlayerTokens(playerId)
-    if not tokens or #tokens == 0 then
-        print(("[ESX] No HWID tokens found for player %s"):format(playerId))
-        return nil, "hwid"
+    if isIdentifierActive(identifier) then
+        return DropPlayer(playerId, identifierActiveMessage(identifier))
     end
 
-    -- اولین HWID کافی است
-    local hwid = tokens[1]
-
-    print(("[ESX] Player %s HWID: %s"):format(playerId, hwid))
-
-    return hwid, "hwid"
-end
-
--- function generateRandomLicense()
---     local chars = "153122399751268214"
---     local license = ""
---     for i = 1, 18 do
---         local randIndex = math.random(#chars)
---         license = license .. chars:sub(randIndex, randIndex)
---     end
---     return "" .. license
--- end
-
-local function GetPlayerHWID(playerId)
-    local tokens = GetPlayerTokens(playerId)
-    if tokens and #tokens > 0 then
-        return tokens[1]
-    end
-    return nil
-end
-
-local function GetBestIdentifier(playerId)
-    local identifiers = GetPlayerIdentifiers(playerId)
-    
-    
-    -- for _, id in ipairs(identifiers) do
-    --     if id:find("license:") then
-    --         return id:gsub("license:", "")
-    --     end
-    -- end
-    
-    local hwid = GetPlayerHWID(playerId)
-    if hwid then
-        return "" .. hwid
-    end
-    
-    -- for _, id in ipairs(identifiers) do
-    --     if id:find("steam:") then
-    --         return id:gsub("steam:", "")
-    --     end
-    -- end
-    
-    print(("[^1ERROR^0] No identifier for player %s"):format(playerId))
-    return "fallback_" .. playerId .. "_" .. os.time()
-end
-
-local function onPlayerJoined(playerId)
-    local identifier = GetBestIdentifier(playerId)
-    
     print(("[^2INFO^0] Player %s | Identifier: %s"):format(GetPlayerName(playerId), identifier))
-    
+
     local exists = MySQL.scalar.await("SELECT 1 FROM users WHERE identifier = ?", { identifier })
-    
     if exists then
         loadESXPlayer(identifier, playerId, false)
     else
-        createESXPlayer(identifier, playerId, {})
+        createESXPlayer(identifier, playerId)
     end
 end
 
@@ -197,34 +141,15 @@ AddEventHandler("playerConnecting", function(name, setKickReason, deferrals)
     deferrals.defer()
     Wait(0)
 
-    -- گرفتن آیدی‌های موجود از FiveM
-    local identifiers = GetPlayerIdentifiers(src)
-    local identifier = nil
-
-    for _, id in ipairs(identifiers) do
-        -- if id:find("license:") or id:find("vmp:") or id:find("hwid:") then
-        if id:find("hwid:") then
-            identifier = id
-            break
-        end
+    local identifier = ESX.GetIdentifier(src)
+    if not identifier then
+        return deferrals.done(IDENTIFIER_MISSING)
     end
 
-    -- اگر هیچ identifier نبود → یکی درست کن
-    -- if not identifier then
-    --     identifier = generateRandomLicense()
-    --     print(("[INFO] Player %s had NO identifiers → generated: %s"):format(src, identifier))
-    -- end
-
-    -- چک مشابه بودن identifier
-    local xPlayer = ESX.GetPlayerFromIdentifier(identifier)
-
-    if xPlayer and GetPlayerPing(xPlayer.source) > 0 then
-        return deferrals.done(
-            ("[ESX] identifier-active\nSomeone with same identifier is online.\nID: %s"):format(identifier)
-        )
+    if isIdentifierActive(identifier) then
+        return deferrals.done(identifierActiveMessage(identifier))
     end
 
-    -- همه چیز اوکی
     deferrals.done()
 end)
 
@@ -236,21 +161,10 @@ if Config.Multichar then
 
         if not ESX.Players[src] then
 
-            -- گرفتن identifier بدون ESX
-            local identifiers = GetPlayerIdentifiers(src)
-            local baseIdentifier = nil
-
-            for _, id in ipairs(identifiers) do
-                -- if id:find("license:") or id:find("vmp:") or id:find("hwid:") then
-                if id:find("hwid:") then
-                    baseIdentifier = id
-                    break
-                end
+            local baseIdentifier = ESX.GetIdentifier(src)
+            if not baseIdentifier then
+                return DropPlayer(src, IDENTIFIER_MISSING)
             end
-            
-            -- if not baseIdentifier then
-            --     baseIdentifier = generateRandomLicense()
-            -- end
 
             local identifier = char .. ":" .. baseIdentifier
 

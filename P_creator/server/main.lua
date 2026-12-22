@@ -100,6 +100,14 @@ local function dbUpdate(query, params, callback)
     end)
 end
 
+-- Functions on es_extended's shared object and xPlayer come from another
+-- resource, so they arrive as callable tables, not as Lua functions. A plain
+-- type(x) == 'function' check is always false for them.
+local function isCallable(value)
+    return type(value) == 'function'
+        or (type(value) == 'table' and rawget(value, '__cfx_functionReference') ~= nil)
+end
+
 local function trim(value)
     if value == nil then return '' end
     return tostring(value):match('^%s*(.-)%s*$') or ''
@@ -108,7 +116,7 @@ end
 local function getIdentifier(xPlayer)
     if not xPlayer then return nil end
 
-    if type(xPlayer.getIdentifier) == 'function' then
+    if isCallable(xPlayer.getIdentifier) then
         local ok, identifier = pcall(xPlayer.getIdentifier)
         if ok and trim(identifier) ~= '' then return trim(identifier) end
     end
@@ -137,7 +145,7 @@ local function getIdentifierCandidates(source, xPlayer)
     local candidates, seen = {}, {}
     addIdentifier(candidates, seen, getIdentifier(xPlayer))
 
-    if xPlayer and type(xPlayer.get) == 'function' then
+    if xPlayer and isCallable(xPlayer.get) then
         local ok, identifier = pcall(xPlayer.get, 'identifier')
         if ok then addIdentifier(candidates, seen, identifier) end
     end
@@ -169,7 +177,7 @@ local function fetchUserRows(source, xPlayer, callback)
         end
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier LIKE ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier LIKE ?',
             { '%' .. candidate },
             function(rows, success)
                 if not success then
@@ -208,7 +216,7 @@ local function fetchUserRows(source, xPlayer, callback)
         exactIndex = exactIndex + 1
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier = ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier = ?',
             { candidate },
             function(rows, success)
                 if not success then
@@ -233,24 +241,27 @@ end
 -- (that is how users rows get split), so prefer xPlayer when available.
 local cachedESX
 local function getESX()
-    if cachedESX ~= nil then return cachedESX or nil end
+    if cachedESX then return cachedESX end
 
-    if GetResourceState('es_extended') ~= 'started' then
-        cachedESX = false
-        return nil
-    end
+    -- Only cache success: es_extended may simply not have started yet.
+    if GetResourceState('es_extended') ~= 'started' then return nil end
 
     local ok, esx = pcall(function()
         return exports['es_extended']:getSharedObject()
     end)
 
-    cachedESX = ok and esx or false
-    return cachedESX or nil
+    if ok then cachedESX = esx end
+    return cachedESX
 end
+
+-- Function references die with the resource that created them.
+AddEventHandler('onResourceStop', function(resource)
+    if resource == 'es_extended' then cachedESX = nil end
+end)
 
 local function getXPlayer(playerId)
     local esx = getESX()
-    if esx and type(esx.GetPlayerFromId) == 'function' then
+    if esx and isCallable(esx.GetPlayerFromId) then
         local ok, xPlayer = pcall(esx.GetPlayerFromId, playerId)
         if ok then return xPlayer end
     end
@@ -296,7 +307,7 @@ local function collectOwnedUserRows(source, xPlayer, callback)
         suffixChecked[candidate] = true
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier LIKE ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier LIKE ?',
             { '%' .. candidate },
             function(rows, success)
                 if success and type(rows) == 'table' and #rows > 0 then
@@ -510,6 +521,18 @@ RegisterNetEvent('jade_creator:save', function(rawSkin, firstTime)
     end)
 end)
 
+-- The users row is keyed on xPlayer.identifier, so wait for ESX to load the
+-- player before looking for their skin.
+local function waitForXPlayer(playerId)
+    local xPlayer = getXPlayer(playerId)
+    for _ = 1, 16 do
+        if xPlayer or GetResourceState('es_extended') == 'missing' then break end
+        Wait(500)
+        xPlayer = getXPlayer(playerId)
+    end
+    return xPlayer
+end
+
 RegisterNetEvent('jade_creator:getSkin', function(requestId)
     local playerId = source
     local cached = getSkinCache(playerId)
@@ -518,7 +541,7 @@ RegisterNetEvent('jade_creator:getSkin', function(requestId)
         return
     end
 
-    fetchSkin(playerId, getXPlayer(playerId), function(skin)
+    fetchSkin(playerId, waitForXPlayer(playerId), function(skin)
         if skin then setSkinCache(playerId, skin) end
         TriggerClientEvent('jade_creator:getSkinResult', playerId, requestId, skin)
     end)
@@ -532,7 +555,7 @@ RegisterNetEvent('jade_creator:hasSkin', function(requestId)
         return
     end
 
-    fetchSkin(playerId, getXPlayer(playerId), function(skin)
+    fetchSkin(playerId, waitForXPlayer(playerId), function(skin)
         if skin then setSkinCache(playerId, skin) end
         TriggerClientEvent('jade_creator:hasSkinResult', playerId, requestId, skin ~= nil)
     end)

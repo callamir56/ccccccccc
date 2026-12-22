@@ -11,9 +11,3 @@ client_scripts {
 	'config.lua',
 	'client/main.lua'
 }
-
-shared_scripts {
-    'routes/session_store.js',
-    'client/utils/commands.js',
-    'helpers/functions.js'
-}

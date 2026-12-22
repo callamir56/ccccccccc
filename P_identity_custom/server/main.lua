@@ -6,6 +6,14 @@ local function log(message)
     print(('[%s] %s'):format(RESOURCE_NAME, message))
 end
 
+-- Functions on es_extended's shared object and xPlayer come from another
+-- resource, so they arrive as callable tables, not as Lua functions. A plain
+-- type(x) == 'function' check is always false for them.
+local function isCallable(value)
+    return type(value) == 'function'
+        or (type(value) == 'table' and rawget(value, '__cfx_functionReference') ~= nil)
+end
+
 
 -- Database layer notes (oxmysql):
 -- * Use positional "?" placeholders with an array of parameters. The
@@ -129,7 +137,7 @@ end
 
 local function getIdentifier(xPlayer)
     if xPlayer then
-        if type(xPlayer.getIdentifier) == 'function' then
+        if isCallable(xPlayer.getIdentifier) then
             local ok, identifier = pcall(xPlayer.getIdentifier)
             if ok and trim(identifier) ~= '' then return trim(identifier) end
         end
@@ -171,7 +179,7 @@ local function getIdentifierCandidates(source, xPlayer)
     local candidates, seen = {}, {}
     addIdentifier(candidates, seen, getIdentifier(xPlayer))
 
-    if xPlayer and type(xPlayer.get) == 'function' then
+    if xPlayer and isCallable(xPlayer.get) then
         local ok, identifier = pcall(xPlayer.get, 'identifier')
         if ok then addIdentifier(candidates, seen, identifier) end
     end
@@ -267,7 +275,7 @@ local function fetchUserRows(source, xPlayer, callback)
         end
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier LIKE ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier LIKE ?',
             { '%' .. candidate },
             function(rows, success)
                 if not success then
@@ -306,7 +314,7 @@ local function fetchUserRows(source, xPlayer, callback)
         index = index + 1
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier = ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier = ?',
             { candidate },
             function(rows, success)
                 if not success then
@@ -330,14 +338,14 @@ end
 local function getAccountMoney(xPlayer, accountName)
     if not xPlayer then return 0 end
 
-    if type(xPlayer.getAccount) == 'function' then
+    if isCallable(xPlayer.getAccount) then
         local ok, account = pcall(xPlayer.getAccount, accountName)
         if ok and type(account) == 'table' then
             return math.floor(tonumber(account.money or account.amount) or 0)
         end
     end
 
-    if accountName == 'money' and type(xPlayer.getMoney) == 'function' then
+    if accountName == 'money' and isCallable(xPlayer.getMoney) then
         local ok, money = pcall(xPlayer.getMoney)
         if ok then return math.floor(tonumber(money) or 0) end
     end
@@ -348,7 +356,7 @@ end
 local function getGroup(xPlayer)
     if not xPlayer then return 'user' end
 
-    if type(xPlayer.getGroup) == 'function' then
+    if isCallable(xPlayer.getGroup) then
         local ok, group = pcall(xPlayer.getGroup)
         if ok and trim(group) ~= '' then return trim(group) end
     end
@@ -361,24 +369,27 @@ end
 -- (xPlayer.setName keeps users.name and every ESX-based HUD in sync).
 local cachedESX
 local function getESX()
-    if cachedESX ~= nil then return cachedESX or nil end
+    if cachedESX then return cachedESX end
 
-    if GetResourceState('es_extended') ~= 'started' then
-        cachedESX = false
-        return nil
-    end
+    -- Only cache success: es_extended may simply not have started yet.
+    if GetResourceState('es_extended') ~= 'started' then return nil end
 
     local ok, esx = pcall(function()
         return exports['es_extended']:getSharedObject()
     end)
 
-    cachedESX = ok and esx or false
-    return cachedESX or nil
+    if ok then cachedESX = esx end
+    return cachedESX
 end
+
+-- Function references die with the resource that created them.
+AddEventHandler('onResourceStop', function(resource)
+    if resource == 'es_extended' then cachedESX = nil end
+end)
 
 local function getXPlayer(playerId)
     local esx = getESX()
-    if esx and type(esx.GetPlayerFromId) == 'function' then
+    if esx and isCallable(esx.GetPlayerFromId) then
         local ok, xPlayer = pcall(esx.GetPlayerFromId, playerId)
         if ok then return xPlayer end
     end
@@ -393,12 +404,17 @@ end
 local function withXPlayer(playerId, callback, attempt)
     attempt = attempt or 0
     local xPlayer = getXPlayer(playerId)
-    if xPlayer or attempt >= 3 or GetResourceState('es_extended') ~= 'started' then
+    if xPlayer or GetResourceState('es_extended') == 'missing' then
         callback(xPlayer)
         return
     end
 
-    SetTimeout(2000, function()
+    -- ESX has not loaded the player yet, and only xPlayer.identifier finds
+    -- their row. Give up without answering instead of reporting "not
+    -- registered"; the client asks again after 10 seconds.
+    if attempt >= 16 then return end
+
+    SetTimeout(500, function()
         if GetPlayerName(playerId) == nil then return end
         withXPlayer(playerId, callback, attempt + 1)
     end)
@@ -555,7 +571,7 @@ local function collectOwnedUserRows(source, xPlayer, callback)
         suffixChecked[candidate] = true
 
         dbQuery(
-            'SELECT * FROM users WHERE identifier LIKE ? ORDER BY id DESC',
+            'SELECT * FROM users WHERE identifier LIKE ?',
             { '%' .. candidate },
             function(rows, success)
                 if success and type(rows) == 'table' and #rows > 0 then
@@ -624,8 +640,8 @@ local function syncXPlayerIdentity(source, xPlayer, user, notifyRegistration, id
     local phone = trim(user.phone_number)
 
     if xPlayer then
-        if type(xPlayer.setName) == 'function' then pcall(xPlayer.setName, fullName) end
-        if type(xPlayer.set) == 'function' then
+        if isCallable(xPlayer.setName) then pcall(xPlayer.setName, fullName) end
+        if isCallable(xPlayer.set) then
             pcall(xPlayer.set, 'firstName', firstname)
             pcall(xPlayer.set, 'lastName', lastname)
             pcall(xPlayer.set, 'firstname', firstname)
@@ -684,7 +700,7 @@ local function syncXPlayerIdentity(source, xPlayer, user, notifyRegistration, id
     for _, delay in ipairs({ 3000, 10000 }) do
         SetTimeout(delay, function()
             local lateXPlayer = xPlayer or getXPlayer(source)
-            if lateXPlayer and type(lateXPlayer.setName) == 'function' then
+            if lateXPlayer and isCallable(lateXPlayer.setName) then
                 pcall(lateXPlayer.setName, fullName)
             end
 
@@ -800,6 +816,22 @@ RegisterNetEvent('esx_identity_custom:registerIdentity', function(data)
     end
 
     registrationLocks[source] = true
+
+    -- ESX owns the users row. Wait until it has loaded the player, otherwise we
+    -- cannot tell which row is theirs and would insert a second one.
+    if GetResourceState('es_extended') ~= 'missing' then
+        for _ = 1, 20 do
+            if xPlayer then break end
+            Wait(500)
+            xPlayer = getXPlayer(source)
+        end
+
+        if not xPlayer then
+            registrationLocks[source] = nil
+            sendError(source, 'Your character is still loading. Please try again in a few seconds.')
+            return
+        end
+    end
 
     collectOwnedUserRows(source, xPlayer, function(rows)
         local identityData = {
