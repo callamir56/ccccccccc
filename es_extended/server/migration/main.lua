@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 RegisterCommand("resetmigrations", function(src)
 	if src > 0 then
 		print("^1[ERROR]^7 This command can only be run from the server console.")
@@ -14,8 +16,6 @@ local migrationsRan = 0
 local restartRequired = false
 
 for esxVersion, migrations in pairs(Core.Migrations or {}) do
-	---@cast esxVersion string
-	---@cast migrations table<string, function>
 
 	if ESX.Table.SizeOf(migrations) > 0 then
 		print(("^4[INFO]^7 Running migrations for ESX version %s"):format(esxVersion))
@@ -23,11 +23,11 @@ for esxVersion, migrations in pairs(Core.Migrations or {}) do
 		for migrationName, migration in pairs(migrations) do
 			local success, result = pcall(migration)
 			if not success then
-				local err = result --[[@as string]]
+				local err = result
 				error(("^1[ERROR]^7 Failed migration ^4['%s.%s']^7: %s"):format(esxVersion, migrationName, err))
 			end
 
-			local migrationRequiresRestart = result --[[@as boolean]]
+			local migrationRequiresRestart = result
 
 			if not restartRequired and migrationRequiresRestart then
 				restartRequired = true

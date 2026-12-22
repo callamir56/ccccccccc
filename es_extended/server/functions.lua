@@ -1,15 +1,11 @@
----@param msg string
----@return nil
+--FIX CREATE Team DevKarimi
+
 function ESX.Trace(msg)
     if Config.EnableDebug then
         print(("[^2TRACE^7] %s^7"):format(msg))
     end
 end
 
---- Triggers an event for one or more clients.
----@param eventName string The name of the event to trigger.
----@param playerIds table|number If a number, represents a single player ID. If a table, represents an array of player IDs.
----@param ... any Additional arguments to pass to the event handler.
 function ESX.TriggerClientEvent(eventName, playerIds, ...)
     if type(playerIds) == "number" then
         TriggerClientEvent(eventName, playerIds, ...)
@@ -24,11 +20,6 @@ function ESX.TriggerClientEvent(eventName, playerIds, ...)
     end
 end
 
----@param name string | table
----@param group string | table
----@param cb function
----@param allowConsole? boolean
----@param suggestion? table
 function ESX.RegisterCommand(name, group, cb, allowConsole, suggestion)
     if type(name) == "table" then
         for _, v in ipairs(name) do
@@ -155,7 +146,6 @@ function ESX.RegisterCommand(name, group, cb, allowConsole, suggestion)
                             end
                         end
 
-                        --backwards compatibility
                         if v.validate ~= nil and not v.validate then
                             err = nil
                         end
@@ -203,9 +193,6 @@ local function updateHealthAndArmorInMetadata(xPlayer)
     xPlayer.setMeta("lastPlaytime", xPlayer.getPlayTime())
 end
 
----@param xPlayer table
----@param cb? function
----@return nil
 function Core.SavePlayer(xPlayer, cb)
     if not xPlayer.spawned then
         return cb and cb()
@@ -239,8 +226,6 @@ function Core.SavePlayer(xPlayer, cb)
     )
 end
 
----@param cb? function
----@return nil
 function Core.SavePlayers(cb)
     local xPlayers <const> = ESX.Players
     if not next(xPlayers) then
@@ -298,10 +283,6 @@ local function checkTable(key, val, xPlayer, xPlayers, minimal)
     end
 end
 
----@param key? string
----@param val? string|table
----@param minimal? boolean
----@return xPlayer[]|number[]|table<any, xPlayer[]>|table<any, number[]>
 function ESX.GetExtendedPlayers(key, val, minimal)
     if not key then
         if not minimal then
@@ -336,9 +317,6 @@ function ESX.GetExtendedPlayers(key, val, minimal)
     return xPlayers
 end
 
----@param key? string
----@param val? string|table
----@return number | table
 function ESX.GetNumPlayers(key, val)
     if not key then
         return #GetPlayers()
@@ -367,54 +345,22 @@ function ESX.GetNumPlayers(key, val)
     return #ESX.GetExtendedPlayers(key, val)
 end
 
----@param source number
----@return xPlayer?
 function ESX.GetPlayerFromId(source)
     return ESX.Players[tonumber(source)]
 end
 
----@param identifier string
----@return xPlayer?
 function ESX.GetPlayerFromIdentifier(identifier)
     return Core.playersByIdentifier[identifier]
 end
 
----@param identifier string
----@return number playerId
 function ESX.GetPlayerIdFromIdentifier(identifier)
     return Core.playersByIdentifier[identifier]?.source
 end
 
----@param source number
----@return boolean
----@diagnostic disable-next-line: duplicate-set-field
 function ESX.IsPlayerLoaded(source)
     return ESX.Players[source] ~= nil
 end
 
----@param playerId number | string
----@return string, number
--- function ESX.GetIdentifier(playerId)
---     local fxDk = GetConvarInt("sv_fxdkMode", 0)
---     if fxDk == 1 then
---         return "ESX-DEBUG-LICENCE", 0
---     end
-
---     playerId = tostring(playerId)
-
---     local identifierType = Config.Identifier
---     local identifier = GetPlayerIdentifierByType(playerId, identifierType)
-
---     assert(identifier, ("[ESX] GetIdentifier failed: no identifier found for playerId %s with type '%s'"):format(playerId, identifierType))
-
---     return identifier:gsub(("%s:"):format(identifierType), "")
--- end
-
----@param model string|number
----@param player number
----@param cb function?
----@return string?
----@diagnostic disable-next-line: duplicate-set-field
 function ESX.GetVehicleType(model, player, cb)
     if cb and not ESX.IsFunctionReference(cb) then
         error("Invalid callback function")
@@ -447,11 +393,6 @@ function ESX.GetVehicleType(model, player, cb)
     end
 end
 
----@param name string
----@param title string
----@param color string
----@param message string
----@return nil
 function ESX.DiscordLog(name, title, color, message)
     local webHook = Config.DiscordLogs.Webhooks[name] or Config.DiscordLogs.Webhooks.default
     local embedData = {
@@ -486,11 +427,6 @@ function ESX.DiscordLog(name, title, color, message)
     )
 end
 
----@param name string
----@param title string
----@param color string
----@param fields table
----@return nil
 function ESX.DiscordLogFields(name, title, color, fields)
     for i = 1, #fields do
         local field = fields[i]
@@ -531,7 +467,6 @@ function ESX.DiscordLogFields(name, title, color, fields)
     )
 end
 
----@return nil
 function ESX.RefreshJobs()
     Core.JobsLoaded = false
 
@@ -561,7 +496,6 @@ function ESX.RefreshJobs()
     end
 
     if not Jobs then
-        -- Fallback data, if no jobs exist
         ESX.Jobs["unemployed"] = { name = "unemployed", label = "Unemployed", whitelisted = false, grades = { ["0"] = { grade = 0, name = "unemployed", label = "Unemployed", salary = 200, skin_male = {}, skin_female = {} } } }
     else
         ESX.Jobs = Jobs
@@ -571,17 +505,10 @@ function ESX.RefreshJobs()
     Core.JobsLoaded = true
 end
 
----@param item string
----@param cb function
----@return nil
 function ESX.RegisterUsableItem(item, cb)
     Core.UsableItemsCallbacks[item] = cb
 end
 
----@param source number
----@param item string
----@param ... any
----@return nil
 function ESX.UseItem(source, item, ...)
     if ESX.Items[item] then
         local itemCallback = Core.UsableItemsCallbacks[item]
@@ -600,15 +527,10 @@ function ESX.UseItem(source, item, ...)
     end
 end
 
----@param index string
----@param overrides table
----@return nil
 function ESX.RegisterPlayerFunctionOverrides(index, overrides)
     Core.PlayerFunctionOverrides[index] = overrides
 end
 
----@param index string
----@return nil
 function ESX.SetPlayerFunctionOverride(index)
     if not index or not Core.PlayerFunctionOverrides[index] then
         return print("[^3WARNING^7] No valid index provided.")
@@ -617,9 +539,6 @@ function ESX.SetPlayerFunctionOverride(index)
     Config.PlayerFunctionOverride = index
 end
 
----@param item string
----@return string?
----@diagnostic disable-next-line: duplicate-set-field
 function ESX.GetItemLabel(item)
     if ESX.Items[item] then
         return ESX.Items[item].label
@@ -628,7 +547,6 @@ function ESX.GetItemLabel(item)
     end
 end
 
----@return table
 function ESX.GetJobs()
     while not Core.JobsLoaded do
         Citizen.Wait(200)
@@ -637,12 +555,10 @@ function ESX.GetJobs()
     return ESX.Jobs
 end
 
----@return table
 function ESX.GetItems()
     return ESX.Items
 end
 
----@return table
 function ESX.GetUsableItems()
     local Usables = {}
     for k in pairs(Core.UsableItemsCallbacks) do
@@ -652,15 +568,6 @@ function ESX.GetUsableItems()
 end
 
 if not Config.CustomInventory then
-    ---@param itemType string
-    ---@param name string
-    ---@param count integer
-    ---@param label string
-    ---@param playerId number
-    ---@param components? string | table
-    ---@param tintIndex? integer
-    ---@param coords? table | vector3
-    ---@return nil
     function ESX.CreatePickup(itemType, name, count, label, playerId, components, tintIndex, coords)
         local pickupId = (Core.PickupId == 65635 and 0 or Core.PickupId + 1)
         local xPlayer = ESX.Players[playerId]
@@ -709,7 +616,6 @@ if not Config.CustomInventory then
         end
     end
 
-    ---@return number newItemCount
     function ESX.RefreshItems()
         ESX.Items = {}
 
@@ -725,7 +631,6 @@ if not Config.CustomInventory then
         return itemCount
     end
 
-    ---@param items { name: string, label: string, weight?: number, rare?: boolean, canRemove?: boolean }[]
     function ESX.AddItems(items)
         local toInsert = {}
         local toInsertIndex = 1
@@ -799,9 +704,6 @@ if not Config.CustomInventory then
     end
 end
 
----@param job string
----@param grade string
----@return boolean
 function ESX.DoesJobExist(job, grade)
     while not Core.JobsLoaded do
         Citizen.Wait(200)
@@ -810,14 +712,12 @@ function ESX.DoesJobExist(job, grade)
     return (ESX.Jobs[job] and ESX.Jobs[job].grades[tostring(grade)] ~= nil) or false
 end
 
----@param playerSrc number
----@return boolean
 function Core.IsPlayerAdmin(playerSrc)
     if type(playerSrc) ~= "number" then
         return false
     end
 
-    if IsPlayerAceAllowed(playerSrc --[[@as string]], "command") or GetConvar("sv_lan", "") == "true" then
+    if IsPlayerAceAllowed(playerSrc  , "command") or GetConvar("sv_lan", "") == "true" then
         return true
     end
 
@@ -825,9 +725,6 @@ function Core.IsPlayerAdmin(playerSrc)
     return xPlayer and Config.AdminGroups[xPlayer.getGroup()] or false
 end
 
--- Generates a unique 9-digit SSN in dashed format (XXX-XX-XXXX).
----@param skipUniqueCheck boolean?
----@return string
 function Core.generateSSN(skipUniqueCheck)
     local reservedSSNs = {
         ["078-05-1120"] = true,
@@ -836,21 +733,16 @@ function Core.generateSSN(skipUniqueCheck)
     }
 
     while true do
-        -- Generate the first part (area number)
         local area = math.random(1, 899)
 
-        -- 666 is never assigned
         if area == 666 then
             goto continue
         end
 
-        -- Generate the second part (group number)
         local group = math.random(1, 99)
 
-        -- Generate the last part (serial number)
         local serial = math.random(1, 9999)
 
-        -- Skip reserved SSN range (987-65-4320..4329)
         if area == 987 and group == 65 and serial >= 4320 and serial <= 4329 then
             goto continue
         end
@@ -875,16 +767,10 @@ function Core.generateSSN(skipUniqueCheck)
     end
 end
 
----@param owner string
----@param plate string
----@param coords vector4
----@return CExtendedVehicle?
 function ESX.CreateExtendedVehicle(owner, plate, coords)
     return Core.vehicleClass.new(owner, plate, coords)
 end
 
----@param plate string
----@return CExtendedVehicle?
 function ESX.GetExtendedVehicleFromPlate(plate)
     return Core.vehicleClass.getFromPlate(plate)
 end

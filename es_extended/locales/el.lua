@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Αποθήκη ( Βάρος %s / %s )",
     ["use"] = "Χρήση",
     ["give"] = "Δώσε",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Η αποθήκη είναι γεμάτη, δεν μπορείτε να σηκώσετε!",
     ["threw_pickup_prompt"] = "Πατήστε E για να σηκώσετε",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Εμφάνιση Αποθήκης",
 
-    -- Salary related
     ["received_salary"] = "Έχετε λάβει μισθό: $%s",
     ["received_help"] = "Έχετε λάβει το βοήθημά σας: $%s",
     ["company_nomoney"] = "Η εταιρεία στην οποία είστε απασχολούμενος/η δεν έχει αρκετά χρήματα για να καταβάλει τον μισθό σας",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "Δεν είναι δυνατή η εκτέλεση της ενέργειας, ο παίκτης βρίσκεται σε όχημα",
     ["not_in_vehicle"] = "Δεν είναι δυνατή η εκτέλεση της ενέργειας, ο παίκτης δεν βρίσκεται σε κάποιο όχημα",
 
-    -- Commands
     ["command_bring"] = "Φέρτε τον παίκτη σε εσάς",
     ["command_car"] = "Κλήση οχήματος",
     ["command_car_car"] = "Μοντέλο ή κωδικός οχήματος",
@@ -125,13 +123,9 @@ return {
     ["enabled"] = "~g~ενεργοποιήθηκε~s~",
     ["disabled"] = "~r~απενεργοποιήθηκε~s~",
 
-    -- Ρυθμίσεις τοπικής γλώσσας
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "£%s",
 
-    -- Όπλα
-
-    -- Χειροποίητα
     ["weapon_dagger"] = "Στιλέτο",
     ["weapon_bat"] = "Μπαστούνι",
     ["weapon_battleaxe"] = "Πολεμική σείρα",
@@ -150,7 +144,6 @@ return {
     ["weapon_stone_hatchet"] = "Πέλεκυς από πέτρα",
     ["weapon_switchblade"] = "Ξυραφάκι",
 
-    -- Πιστόλια
     ["weapon_appistol"] = "AP Πιστόλι",
     ["weapon_ceramicpistol"] = "Κεραμικό πιστόλι",
     ["weapon_combatpistol"] = "Πολεμικό πιστόλι",
@@ -171,7 +164,6 @@ return {
     ["weapon_raypistol"] = "Up-N-Atomizer",
     ["weapon_vintagepistol"] = "Βιομηχανικό πιστόλι",
 
-    -- Καραμπίνες
     ["weapon_assaultshotgun"] = "Πολεμική Καραμπίνα",
     ["weapon_autoshotgun"] = "Αυτόματη Καραμπίνα",
     ["weapon_bullpupshotgun"] = "Bullpup Καραμπίνα",
@@ -183,7 +175,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Καραμπίνα αντλίας MK2",
     ["weapon_sawnoffshotgun"] = "Καραμπίνα με κοντά κάννη",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "Πολεμικό SMG",
     ["weapon_combatmg"] = "Πολεμικό MG",
     ["weapon_combatmg_mk2"] = "Πολεμικό MG MK2",
@@ -197,7 +188,6 @@ return {
     ["weapon_smg_mk2"] = "SMG MK2",
     ["weapon_raycarbine"] = "Ανεξίτηλο Hellbringer",
 
-    -- Καραμπίνες
     ["weapon_advancedrifle"] = "Προηγμένη Καραμπίνα",
     ["weapon_assaultrifle"] = "Καραμπίνα Επίθεσης",
     ["weapon_assaultrifle_mk2"] = "Καραμπίνα Επίθεσης MK2",
@@ -210,7 +200,6 @@ return {
     ["weapon_specialcarbine"] = "Ειδική Καραμπίνα",
     ["weapon_specialcarbine_mk2"] = "Ειδική Καραμπίνα MK2",
 
-    -- Κυνηγετικά
     ["weapon_heavysniper"] = "Βαρύ Κυνηγετικό Ρίφλε",
     ["weapon_heavysniper_mk2"] = "Βαρύ Κυνηγετικό Ρίφλε MK2",
     ["weapon_marksmanrifle"] = "Ρίφλε Επαγγελματία Σκοπευτή",
@@ -218,7 +207,6 @@ return {
     ["weapon_sniperrifle"] = "Κυνηγετικό Ρίφλε",
     ["weapon_heavyrifle"] = "βαρύ τουφέκι",
 
-    -- Βαριά / Εκτοξευτές
     ["weapon_compactlauncher"] = "Συμπαγής Εκτοξευτής",
     ["weapon_firework"] = "Εκτοξευτής Πυροτεχνημάτων",
     ["weapon_grenadelauncher"] = "Εκτοξευτής Γρανατών",
@@ -228,18 +216,15 @@ return {
     ["weapon_rpg"] = "Εκτοξευτής Πυραύλων",
     ["weapon_rayminigun"] = "Widowmaker",
 
-    -- Επιπλέον Όπλα από το Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Ανιχνευτής Μετάλλων",
     ["weapon_precisionrifle"] = "Όπλο Ακρίβειας",
     ["weapon_tactilerifle"] = "Όπλο Εξυπηρέτησης",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "Candycane",
     ["weapon_acidpackage"] = "Acid Package",
     ["weapon_pistolxm3"] = "Pistol8 x3m",
     ["weapon_railgunxm3"] = "Railgun",
 
-    -- Ρίψεις
     ["weapon_ball"] = "Μπάλα",
     ["weapon_bzgas"] = "BZ Gas",
     ["weapon_flare"] = "Πυροτεχνήματα",
@@ -253,7 +238,6 @@ return {
     ["weapon_stickybomb"] = "Κολλητή Βόμβα",
     ["weapon_smokegrenade"] = "Δακρυγόνο",
 
-    -- Ειδικά
     ["weapon_fireextinguisher"] = "Πυροσβεστήρας",
     ["weapon_digiscanner"] = "Ψηφιακός Σαρωτής",
     ["weapon_garbagebag"] = "Σακούλα Απορριμμάτων",
@@ -261,7 +245,6 @@ return {
     ["gadget_nightvision"] = "Νυχτερινή Όραση",
     ["gadget_parachute"] = "Αλεξίπτωτο",
 
-    -- Συστατικά Όπλων
     ["component_knuckle_base"] = "Βασικό Μοντέλο",
     ["component_knuckle_pimp"] = "Ο Φιλότιμος",
     ["component_knuckle_ballas"] = "Οι Ballas",
@@ -350,7 +333,6 @@ return {
     ["component_shells_hollowpoint"] = "Φυσίγγια Κενών Άκρων",
     ["component_shells_explosive"] = "Φυσίγγια Εκρηκτικών",
 
-    -- Πυρομαχικά Όπλων
     ["ammo_rounds"] = "σφαιρίδιο(α)",
     ["ammo_shells"] = "φυσίγγιο(α)",
     ["ammo_charge"] = "φορτίο",
@@ -370,7 +352,6 @@ return {
     ["ammo_flare"] = "φλογοβολίδα(ες)",
     ["ammo_flaregun"] = "φλογοβολίδα(ες)",
 
-    -- Επιστρώσεις Όπλων
     ["tint_default"] = "προεπιλεγμένο δέρμα",
     ["tint_green"] = "πράσινο δέρμα",
     ["tint_gold"] = "χρυσό δέρμα",
@@ -379,7 +360,6 @@ return {
     ["tint_lspd"] = "μπλε δέρμα",
     ["tint_orange"] = "πορτοκαλί δέρμα",
     ["tint_platinum"] = "πλατίνενο δέρμα",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "κλασικό μαύρο",
     ["tint_classic_gray"] = "κλασικό γκρι",
     ["tint_classic_two_tone"] = "κλασικό δίχρωμο",

@@ -1,3 +1,4 @@
+--FIX CREATE Team DevKarimi
 
 SkinChanger = {}
 SkinChanger._index = SkinChanger
@@ -136,7 +137,7 @@ function SkinChanger:SetFace()
         local feature = features[i]
         SetPedFaceFeature(self.playerPed, i - 1, Normalise(self.character[feature], 10))
     end
-    SetPedEyeColor(self.playerPed, self.character["eye_color"]) -- Eyes color
+    SetPedEyeColor(self.playerPed, self.character["eye_color"])
 end
 
 function SkinChanger:SetHeadOverlay()
@@ -153,7 +154,7 @@ function SkinChanger:SetHeadOverlayColour()
         SetPedHeadOverlayColor(self.playerPed, i, 1, self.character[feature[1]], self.character[feature[2]])
     end
     if self.character["bodyb_1"] == -1 then
-        SetPedHeadOverlay(self.playerPed, 11, 255, (self.character["bodyb_2"] / 10) + 0.0) -- Body Blemishes + opacity
+        SetPedHeadOverlay(self.playerPed, 11, 255, (self.character["bodyb_2"] / 10) + 0.0)
     else
         SetPedHeadOverlay(self.playerPed, 11, self.character["bodyb_1"], (self.character["bodyb_2"] / 10) + 0.0)
     end
@@ -161,13 +162,13 @@ function SkinChanger:SetHeadOverlayColour()
     if self.character["bodyb_3"] == -1 then
         SetPedHeadOverlay(self.playerPed, 12, 255, (self.character["bodyb_4"] / 10) + 0.0)
     else
-        SetPedHeadOverlay(self.playerPed, 12, self.character["bodyb_3"], (self.character["bodyb_4"] / 10) + 0.0) -- Blemishes 'added body effect' + opacity
+        SetPedHeadOverlay(self.playerPed, 12, self.character["bodyb_3"], (self.character["bodyb_4"] / 10) + 0.0)
     end
 end
 
 function SkinChanger:SetHair()
-    SetPedComponentVariation(self.playerPed, 2, self.character["hair_1"], self.character["hair_2"], 2) -- Hair
-    SetPedHairColor(self.playerPed, self.character["hair_color_1"], self.character["hair_color_2"]) -- Hair Color
+    SetPedComponentVariation(self.playerPed, 2, self.character["hair_1"], self.character["hair_2"], 2)
+    SetPedHairColor(self.playerPed, self.character["hair_color_1"], self.character["hair_color_2"])
 end
 
 function SkinChanger:SetComponents()
@@ -263,8 +264,6 @@ function SkinChanger:GetData(noMax)
     return components, noMax and nil or self:MaxValues()
 end
 
---- exports
-
 exports("GetSkin", function()
     return SkinChanger.character
 end)
@@ -288,8 +287,6 @@ end)
 exports("Change", function(key, val)
     return SkinChanger:Change(key, val)
 end)
-
---- Events
 
 RegisterNetEvent("skinchanger:loadSkin", function(skin, cb)
     SkinChanger:LoadSkin(skin, cb)

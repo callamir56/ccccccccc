@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 ESX = exports["es_extended"]:getSharedObject()
 ESX.currentResourceName = GetCurrentResourceName()
 
@@ -23,7 +25,7 @@ local function TrackPedCoordsOnce()
     })
 end
 
-if not IsDuplicityVersion() then -- Only register this event for the client
+if not IsDuplicityVersion() then
     AddEventHandler("esx:setPlayerData", function(key, val, last)
         if GetInvokingResource() == "es_extended" then
             ESX.PlayerData[key] = val
@@ -106,8 +108,6 @@ if not IsDuplicityVersion() then -- Only register this event for the client
         end
     end
 else
-    ---@param src number
-    ---@return StaticPlayer
     local function createStaticPlayer(src)
         return setmetatable({ src = src }, {
             __index = function(self, method)
@@ -118,8 +118,6 @@ else
         })
     end
 
-    ---@param src number|string
-    ---@return StaticPlayer?
     function ESX.Player(src)
         if type(src) ~= "number" then
             src = ESX.GetPlayerIdFromIdentifier(src)
@@ -131,14 +129,10 @@ else
         return createStaticPlayer(src)
     end
 
-    ---@param key? string
-    ---@param val? string|string[]
-    ---@return StaticPlayer[] | table<any, StaticPlayer[]>
     function ESX.ExtendedPlayers(key, val)
         local playerIds = ESX.GetExtendedPlayers(key, val, true)
 
         if key and type(val) == "table" then
-            ---@cast playerIds table<any, number[]>
             local retVal = {}
             for group, ids in pairs(playerIds) do
                 retVal[group] = {}
@@ -148,7 +142,6 @@ else
             end
             return retVal
         else
-            ---@cast playerIds number[]
             local retVal = {}
             for i = 1, #playerIds do
                 retVal[i] = createStaticPlayer(playerIds[i])
@@ -173,17 +166,14 @@ if GetResourceState("ox_lib") == "missing" then
         })
     }
 
-    ---@param modName string
-    ---@return string
-    ---@return string
     local function getModuleInfo(modName)
-        local resource = modName:match('^@(.-)/.+') --[[@as string?]]
+        local resource = modName:match('^@(.-)/.+')
 
         if resource then
             return resource, modName:sub(#resource + 3)
         end
 
-        local idx = 4 -- call stack depth (kept slightly lower than expected depth "just in case")
+        local idx = 4
 
         while true do
             local dbgInfo = debug.getinfo(idx, 'S')
@@ -205,11 +195,6 @@ if GetResourceState("ox_lib") == "missing" then
 
     local tempData = {}
 
-    ---@param name string
-    ---@param path string
-    ---@return string? filename
-    ---@return string? errmsg
-    ---@diagnostic disable-next-line: duplicate-set-field
     function package.searchpath(name, path)
         local resource, modName = getModuleInfo(name:gsub('%.', '/'))
         local tried = {}
@@ -230,10 +215,6 @@ if GetResourceState("ox_lib") == "missing" then
         return nil, table.concat(tried, "\n\t")
     end
 
-    ---Attempts to load a module at the given path relative to the resource root directory.\
-    ---Returns a function to load the module chunk, or a string containing all tested paths.
-    ---@param modName string
-    ---@param env? table
     local function loadModule(modName, env)
         local fileName, err = package.searchpath(modName, package.path)
 
@@ -248,12 +229,6 @@ if GetResourceState("ox_lib") == "missing" then
         return nil, err or 'unknown error'
     end
 
-    ---@diagnostic disable-next-line: duplicate-doc-alias
-    ---@alias PackageSearcher
-    ---| fun(modName: string): function loader
-    ---| fun(modName: string): nil|false, string errmsg
-
-    ---@type PackageSearcher[]
     package.searchers = {
         function(modName)
             local ok, result = pcall(_require, modName)
@@ -272,10 +247,6 @@ if GetResourceState("ox_lib") == "missing" then
         function(modName) return loadModule(modName) end,
     }
 
-    ---@param filePath string
-    ---@param env? table
-    ---@return unknown
-    ---Loads and runs a Lua file at the given path. Unlike require, the chunk is not cached for future use.
     function ESX.load(filePath, env)
         if type(filePath) ~= 'string' then
             error(("file path must be a string (received '%s')"):format(filePath), 2)
@@ -288,9 +259,6 @@ if GetResourceState("ox_lib") == "missing" then
         error(("file '%s' not found\n\t%s"):format(filePath, err))
     end
 
-    ---@param filePath string
-    ---@return table
-    ---Loads and decodes a json file at the given path.
     function ESX.loadJson(filePath)
         if type(filePath) ~= 'string' then
             error(("file path must be a string (received '%s')"):format(filePath), 2)
@@ -306,10 +274,6 @@ if GetResourceState("ox_lib") == "missing" then
         error(("json file '%s' not found\n\tno file '@%s/%s.json'"):format(filePath, resourceSrc, modPath))
     end
 
-    ---Loads the given module, returns any value returned by the seacher (`true` when `nil`).\
-    ---Passing `@resourceName.modName` loads a module from a remote resource.
-    ---@param modName string
-    ---@return unknown
     function ESX.require(modName)
         if type(modName) ~= 'string' then
             error(("module name must be a string (received '%s')"):format(modName), 3)

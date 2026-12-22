@@ -1,17 +1,13 @@
----@return boolean
----@diagnostic disable-next-line: duplicate-set-field
+--FIX CREATE Team DevKarimi
+
 function ESX.IsPlayerLoaded()
     return ESX.PlayerLoaded
 end
 
----@return table
 function ESX.GetPlayerData()
     return ESX.PlayerData
 end
 
----@param name string
----@param func function
----@return nil
 function ESX.SecureNetEvent(name, func)
     local invoker = GetInvokingResource()
     local invokingResource = invoker and invoker ~= 'unknown' and invoker or 'es_extended'
@@ -54,9 +50,6 @@ function ESX.DisableSpawnManager()
     end
 end
 
----@param items string | table The item(s) to search for
----@param count? boolean Whether to return the count of the item as well
----@return table | number
 function ESX.SearchInventory(items, count)
     local item
     if type(items) == 'string' then
@@ -80,9 +73,6 @@ function ESX.SearchInventory(items, count)
     return not item and data or data[item]
 end
 
----@param key string Table key to set
----@param val any Value to set
----@return nil
 function ESX.SetPlayerData(key, val)
     local current = ESX.PlayerData[key]
     ESX.PlayerData[key] = val
@@ -93,25 +83,18 @@ function ESX.SetPlayerData(key, val)
     end
 end
 
----@param freeze boolean Whether to freeze the player
----@return nil
 function Core.FreezePlayer(freeze)
     local ped = PlayerPedId()
     SetPlayerControl(ESX.playerId, not freeze, 0)
 
     if freeze then
         SetEntityCollision(ped, false, false)
-        -- FreezeEntityPosition(ped, true)
     else
         SetEntityCollision(ped, true, true)
         FreezeEntityPosition(ped, false)
     end
 end
 
----@param skin table Skin data to set
----@param coords table Coords to spawn the player at
----@param cb function Callback function
----@return nil
 function ESX.SpawnPlayer(skin, coords, cb)
     local p = promise.new()
     TriggerEvent("skinchanger:loadSkin", skin, function()
@@ -138,10 +121,6 @@ function ESX.SpawnPlayer(skin, coords, cb)
     cb()
 end
 
----@param message string
----@param length? number Timeout in milliseconds
----@param options? ProgressBarOptions
----@return boolean Success Whether the progress bar was successfully created or not
 function ESX.Progressbar(message, length, options)
 	return IsResourceFound('esx_progressbar') and exports['esx_progressbar']:Progressbar(message, length, options)
 end
@@ -150,12 +129,6 @@ function ESX.CancelProgressbar()
     return IsResourceFound('esx_progressbar') and exports['esx_progressbar']:CancelProgressbar()
 end
 
----@param message string The message to show
----@param notifyType? string The type of notification to show
----@param length? number The length of the notification
----@param title? string The title of the notification
----@param position? string The position of the notification
----@return nil
 function ESX.ShowNotification(message, notifyType, length, title, position)
 	return IsResourceFound('esx_notify') and exports['esx_notify']:Notify(notifyType or "info", length or 5000, message, title, position)
 end
@@ -164,20 +137,10 @@ function ESX.TextUI(...)
 	return IsResourceFound('esx_textui') and exports['esx_textui']:TextUI(...)
 end
 
----@return nil
 function ESX.HideUI()
 	return IsResourceFound('esx_textui') and exports['esx_textui']:HideUI()
 end
 
----@param sender string
----@param subject string
----@param msg string
----@param textureDict string
----@param iconType integer
----@param flash boolean
----@param saveToBrief? boolean
----@param hudColorIndex? integer
----@return nil
 function ESX.ShowAdvancedNotification(sender, subject, msg, textureDict, iconType, flash, saveToBrief, hudColorIndex)
     AddTextEntry("esxAdvancedNotification", msg)
     BeginTextCommandThefeedPost("esxAdvancedNotification")
@@ -188,11 +151,6 @@ function ESX.ShowAdvancedNotification(sender, subject, msg, textureDict, iconTyp
     EndTextCommandThefeedPostTicker(flash, saveToBrief == nil or saveToBrief)
 end
 
----@param msg string The message to show
----@param thisFrame? boolean Whether to show the message this frame
----@param beep? boolean Whether to beep
----@param duration? number The duration of the message
----@return nil
 function ESX.ShowHelpNotification(msg, thisFrame, beep, duration)
     AddTextEntry("esxHelpNotification", msg)
     if thisFrame then
@@ -203,9 +161,6 @@ function ESX.ShowHelpNotification(msg, thisFrame, beep, duration)
     end
 end
 
----@param msg string The message to show
----@param coords table The coords to show the message at
----@return nil
 function ESX.ShowFloatingHelpNotification(msg, coords)
     AddTextEntry("esxFloatingHelpNotification", msg)
     SetFloatingHelpTextWorldPosition(1, coords.x, coords.y, coords.z)
@@ -214,9 +169,6 @@ function ESX.ShowFloatingHelpNotification(msg, coords)
     EndTextCommandDisplayHelp(2, false, false, -1)
 end
 
----@param msg string The message to show
----@param time number The duration of the message
----@return nil
 function ESX.DrawMissionText(msg, time)
     ClearPrints()
     BeginTextCommandPrint('STRING')
@@ -224,8 +176,6 @@ function ESX.DrawMissionText(msg, time)
     EndTextCommandPrint(time, true)
 end
 
----@param str string The string to hash
----@return string The hashed string
 function ESX.HashString(str)
     return ('~INPUT_%s~'):format(('%x'):format(joaat(str) & 0x7fffffff + 2 ^ 31):upper())
 end
@@ -246,12 +196,6 @@ function ESX.RefreshContext(...)
     return IsResourceFound('esx_context') and exports['esx_context']:Refresh(...)
 end
 
----@param command_name string The command name
----@param label string The label to show
----@param input_group string The input group
----@param key string The key to bind
----@param on_press function The function to call on press
----@param on_release? function The function to call on release
 function ESX.RegisterInput(command_name, label, input_group, key, on_press, on_release)
 	local command = on_release and '+' .. command_name or command_name
     RegisterCommand(command, on_press, false)
@@ -262,9 +206,6 @@ function ESX.RegisterInput(command_name, label, input_group, key, on_press, on_r
     RegisterKeyMapping(command, label or '', input_group or 'keyboard', key or '')
 end
 
----@param menuType string
----@param open function The function to call on open
----@param close function The function to call on close
 function ESX.UI.Menu.RegisterType(menuType, open, close)
     ESX.UI.Menu.RegisteredTypes[menuType] = {
         open = open,
@@ -272,34 +213,7 @@ function ESX.UI.Menu.RegisterType(menuType, open, close)
     }
 end
 
----@class ESXMenu
----@field type string
----@field namespace string
----@field resourceName string
----@field name string
----@field data table
----@field submit? function
----@field cancel? function
----@field change? function
----@field close function
----@field update function
----@field refresh function
----@field setElement function
----@field setElements function
----@field setTitle function
----@field removeElement function
-
----@param menuType string
----@param namespace string
----@param name string
----@param data table
----@param submit? function
----@param cancel? function
----@param change? function
----@param close? function
----@return ESXMenu
 function ESX.UI.Menu.Open(menuType, namespace, name, data, submit, cancel, change, close)
-    ---@class ESXMenu
     local menu = {}
 
     menu.type = menuType
@@ -380,11 +294,6 @@ function ESX.UI.Menu.Open(menuType, namespace, name, data, submit, cancel, chang
     return menu
 end
 
----@param menuType string
----@param namespace string
----@param name string
----@param cancel? boolean Should the close be classified as a cancel
----@return nil
 function ESX.UI.Menu.Close(menuType, namespace, name, cancel)
     for i = 1, #ESX.UI.Menu.Opened, 1 do
         if ESX.UI.Menu.Opened[i] then
@@ -405,8 +314,6 @@ function ESX.UI.Menu.Close(menuType, namespace, name, cancel)
     end
 end
 
----@param cancel? boolean Should the close be classified as a cancel
----@return nil
 function ESX.UI.Menu.CloseAll(cancel)
     for i = 1, #ESX.UI.Menu.Opened, 1 do
         if ESX.UI.Menu.Opened[i] then
@@ -425,10 +332,6 @@ function ESX.UI.Menu.CloseAll(cancel)
     end
 end
 
----@param menuType string
----@param namespace string
----@param name string
----@return ESXMenu | nil
 function ESX.UI.Menu.GetOpened(menuType, namespace, name)
     for i = 1, #ESX.UI.Menu.Opened, 1 do
         if ESX.UI.Menu.Opened[i] then
@@ -439,17 +342,12 @@ function ESX.UI.Menu.GetOpened(menuType, namespace, name)
     end
 end
 
----@return ESXMenu[]
 function ESX.UI.Menu.GetOpenedMenus()
     return ESX.UI.Menu.Opened
 end
 
 ESX.UI.Menu.IsOpen = ESX.UI.Menu.GetOpened
 
----@param add boolean Whether the item is being added or removed
----@param item string The item to show
----@param count number How many of the item to show
----@return nil
 function ESX.UI.ShowInventoryItemNotification(add, item, count)
     SendNUIMessage({
         action = "inventoryNotification",
@@ -459,8 +357,6 @@ function ESX.UI.ShowInventoryItemNotification(add, item, count)
     })
 end
 
----@param ped integer The ped to get the mugshot of
----@param transparent? boolean Whether the mugshot should be transparent
 function ESX.Game.GetPedMugshot(ped, transparent)
     if not DoesEntityExist(ped) then
         return
@@ -474,9 +370,6 @@ function ESX.Game.GetPedMugshot(ped, transparent)
     return mugshot, GetPedheadshotTxdString(mugshot)
 end
 
----@param entity integer The entity to get the coords of
----@param coords table | vector3 | vector4 The coords to teleport the entity to
----@param cb? function The callback function
 function ESX.Game.Teleport(entity, coords, cb)
 
     if DoesEntityExist(entity) then
@@ -494,11 +387,6 @@ function ESX.Game.Teleport(entity, coords, cb)
     end
 end
 
----@param object integer | string The object to spawn
----@param coords table | vector3 The coords to spawn the object at
----@param cb? function The callback function
----@param networked? boolean Whether the object should be networked
----@return integer | nil
 function ESX.Game.SpawnObject(object, coords, cb, networked)
     local model = type(object) == "number" and object or joaat(object)
 
@@ -508,34 +396,20 @@ function ESX.Game.SpawnObject(object, coords, cb, networked)
 	return cb and cb(obj) or obj
 end
 
----@param object integer | string The object to spawn
----@param coords table | vector3 The coords to spawn the object at
----@param cb? function The callback function
----@return nil
 function ESX.Game.SpawnLocalObject(object, coords, cb)
     ESX.Game.SpawnObject(object, coords, cb, false)
 end
 
----@param vehicle integer The vehicle to delete
----@return nil
 function ESX.Game.DeleteVehicle(vehicle)
     SetEntityAsMissionEntity(vehicle, true, true)
     DeleteVehicle(vehicle)
 end
 
----@param object integer The object to delete
----@return nil
 function ESX.Game.DeleteObject(object)
     SetEntityAsMissionEntity(object, false, true)
     DeleteObject(object)
 end
 
----@param vehicleModel integer | string The vehicle to spawn
----@param coords table | vector3 The coords to spawn the vehicle at
----@param heading number The heading of the vehicle
----@param cb? fun(vehicle: number) The callback function
----@param networked? boolean Whether the vehicle should be networked
----@return number? vehicle
 function ESX.Game.SpawnVehicle(vehicleModel, coords, heading, cb, networked)
     if cb and not ESX.IsFunctionReference(cb) then
         error("Invalid callback function")
@@ -551,7 +425,7 @@ function ESX.Game.SpawnVehicle(vehicleModel, coords, heading, cb, networked)
     end
 
     local dist = #(playerCoords - vector)
-    if dist > 424 then -- Onesync infinity Range (https://docs.fivem.net/docs/scripting-reference/onesync/)
+    if dist > 424 then
         local executingResource = GetInvokingResource() or "Unknown"
         return error(("Resource ^5%s^1 Tried to spawn vehicle on the client but the position is too far away (Out of onesync range)."):format(executingResource))
     end
@@ -596,28 +470,18 @@ function ESX.Game.SpawnVehicle(vehicleModel, coords, heading, cb, networked)
     end
 end
 
----@param vehicle integer The vehicle to spawn
----@param coords table | vector3 The coords to spawn the vehicle at
----@param heading number The heading of the vehicle
----@param cb? function The callback function
----@return nil
 function ESX.Game.SpawnLocalVehicle(vehicle, coords, heading, cb)
     ESX.Game.SpawnVehicle(vehicle, coords, heading, cb, false)
 end
 
----@param vehicle integer The vehicle to check
----@return boolean
 function ESX.Game.IsVehicleEmpty(vehicle)
     return GetVehicleNumberOfPassengers(vehicle) == 0 and IsVehicleSeatFree(vehicle, -1)
 end
 
----@return table
-function ESX.Game.GetObjects() -- Leave the function for compatibility
+function ESX.Game.GetObjects()
     return GetGamePool("CObject")
 end
 
----@param onlyOtherPeds? boolean Whether to exlude the player ped
----@return table
 function ESX.Game.GetPeds(onlyOtherPeds)
     local pool = GetGamePool("CPed")
 
@@ -634,15 +498,10 @@ function ESX.Game.GetPeds(onlyOtherPeds)
     return pool
 end
 
----@return table
-function ESX.Game.GetVehicles() -- Leave the function for compatibility
+function ESX.Game.GetVehicles()
     return GetGamePool("CVehicle")
 end
 
----@param onlyOtherPlayers? boolean Whether to exclude the player
----@param returnKeyValue? boolean Whether to return the key value pair
----@param returnPeds? boolean Whether to return the peds
----@return table
 function ESX.Game.GetPlayers(onlyOtherPlayers, returnKeyValue, returnPeds)
     local players = {}
     local active = GetActivePlayers()
@@ -663,38 +522,22 @@ function ESX.Game.GetPlayers(onlyOtherPlayers, returnKeyValue, returnPeds)
     return players
 end
 
----@param coords? table | vector3 The coords to get the closest object to
----@param modelFilter? table The model filter
----@return integer, integer
 function ESX.Game.GetClosestObject(coords, modelFilter)
     return ESX.Game.GetClosestEntity(ESX.Game.GetObjects(), false, coords, modelFilter)
 end
 
----@param coords? table | vector3 The coords to get the closest ped to
----@param modelFilter? table The model filter
----@return integer, integer
 function ESX.Game.GetClosestPed(coords, modelFilter)
     return ESX.Game.GetClosestEntity(ESX.Game.GetPeds(true), false, coords, modelFilter)
 end
 
----@param coords? table | vector3 The coords to get the closest player to
----@return integer, integer
 function ESX.Game.GetClosestPlayer(coords)
     return ESX.Game.GetClosestEntity(ESX.Game.GetPlayers(true, true), true, coords, nil)
 end
 
----@param coords? table | vector3 The coords to get the closest vehicle to
----@param modelFilter? table The model filter
----@return integer, integer
 function ESX.Game.GetClosestVehicle(coords, modelFilter)
     return ESX.Game.GetClosestEntity(ESX.Game.GetVehicles(), false, coords, modelFilter)
 end
 
----@param entities table The entities to search through
----@param isPlayerEntities boolean Whether the entities are players
----@param coords table | vector3 The coords to search from
----@param maxDistance number The max distance to search within
----@return table
 local function EnumerateEntitiesWithinDistance(entities, isPlayerEntities, coords, maxDistance)
     local nearbyEntities = {}
 
@@ -716,29 +559,18 @@ local function EnumerateEntitiesWithinDistance(entities, isPlayerEntities, coord
     return nearbyEntities
 end
 
----@param coords table | vector3 The coords to search from
----@param maxDistance number The max distance to search within
----@return table
 function ESX.Game.GetPlayersInArea(coords, maxDistance)
     return EnumerateEntitiesWithinDistance(ESX.Game.GetPlayers(true, true), true, coords, maxDistance)
 end
 
----@param coords table | vector3 The coords to search from
----@param maxDistance number The max distance to search within
----@return table
 function ESX.Game.GetVehiclesInArea(coords, maxDistance)
     return EnumerateEntitiesWithinDistance(ESX.Game.GetVehicles(), false, coords, maxDistance)
 end
 
----@param coords table | vector3 The coords to search from
----@param maxDistance number The max distance to search within
----@return boolean
 function ESX.Game.IsSpawnPointClear(coords, maxDistance)
     return #ESX.Game.GetVehiclesInArea(coords, maxDistance) == 0
 end
 
----@param shape integer The shape to get the test result from
----@return boolean, table, table, integer, integer
 function ESX.Game.GetShapeTestResultSync(shape)
 	local handle, hit, coords, normal, material, entity
 	repeat
@@ -748,9 +580,6 @@ function ESX.Game.GetShapeTestResultSync(shape)
 	return hit, coords, normal, material, entity
 end
 
----@param depth number The depth to raycast
----@vararg any The arguments to pass to the shape test
----@return table, boolean, table, table, integer, integer
 function ESX.Game.RaycastScreen(depth, ...)
 	local world, normal = GetWorldCoordFromScreenCoord(.5, .5)
 	local origin = world + normal
@@ -758,11 +587,6 @@ function ESX.Game.RaycastScreen(depth, ...)
 	return target, ESX.Game.GetShapeTestResultSync(StartShapeTestLosProbe(origin.x, origin.y, origin.z, target.x, target.y, target.z, ...))
 end
 
----@param entities table The entities to search through
----@param isPlayerEntities boolean Whether the entities are players
----@param coords? table | vector3 The coords to search from
----@param modelFilter? table The model filter
----@return integer, integer
 function ESX.Game.GetClosestEntity(entities, isPlayerEntities, coords, modelFilter)
     local closestEntity, closestEntityDistance, filteredEntities = -1, -1, nil
 
@@ -794,7 +618,6 @@ function ESX.Game.GetClosestEntity(entities, isPlayerEntities, coords, modelFilt
     return closestEntity, closestEntityDistance
 end
 
----@return integer | nil, vector3 | nil
 function ESX.Game.GetVehicleInDirection()
     local _, hit, coords, _, _, entity = ESX.Game.RaycastScreen(5, 10, ESX.PlayerData.ped)
     if hit and IsEntityAVehicle(entity) then
@@ -802,14 +625,11 @@ function ESX.Game.GetVehicleInDirection()
     end
 end
 
----@param vehicle integer The vehicle to get the properties of
----@return table | nil
 function ESX.Game.GetVehicleProperties(vehicle)
     if not DoesEntityExist(vehicle) then
         return
     end
 
-    ---@type number | number[], number | number[]
     local colorPrimary, colorSecondary = GetVehicleColours(vehicle)
     local pearlescentColor, wheelColor = GetVehicleExtraColours(vehicle)
     local dashboardColor = GetVehicleDashboardColor(vehicle)
@@ -839,11 +659,11 @@ function ESX.Game.GetVehicleProperties(vehicle)
     local doorsBroken, windowsBroken, tyreBurst = {}, {}, {}
     local numWheels = tostring(GetVehicleNumberOfWheels(vehicle))
 
-    local TyresIndex = { -- Wheel index list according to the number of vehicle wheels.
-        ["2"] = { 0, 4 }, -- Bike and cycle.
-        ["3"] = { 0, 1, 4, 5 }, -- Vehicle with 3 wheels (get for wheels because some 3 wheels vehicles have 2 wheels on front and one rear or the reverse).
-        ["4"] = { 0, 1, 4, 5 }, -- Vehicle with 4 wheels.
-        ["6"] = { 0, 1, 2, 3, 4, 5 }, -- Vehicle with 6 wheels.
+    local TyresIndex = {
+        ["2"] = { 0, 4 },
+        ["3"] = { 0, 1, 4, 5 },
+        ["4"] = { 0, 1, 4, 5 },
+        ["6"] = { 0, 1, 2, 3, 4, 5 },
     }
 
     if TyresIndex[numWheels] then
@@ -852,8 +672,8 @@ function ESX.Game.GetVehicleProperties(vehicle)
         end
     end
 
-    for windowId = 0, 7 do -- 13
-        RollUpWindow(vehicle, windowId) --fix when you put the car away with the window down
+    for windowId = 0, 7 do
+        RollUpWindow(vehicle, windowId)
         windowsBroken[tostring(windowId)] = not IsVehicleWindowIntact(vehicle, windowId)
     end
 
@@ -955,9 +775,6 @@ function ESX.Game.GetVehicleProperties(vehicle)
     }
 end
 
----@param vehicle integer The vehicle to set the properties of
----@param props table The properties to set
----@return nil
 function ESX.Game.SetVehicleProperties(vehicle, props)
     if not DoesEntityExist(vehicle) then
         return
@@ -1232,11 +1049,6 @@ function ESX.Game.SetVehicleProperties(vehicle, props)
     end
 end
 
----@param coords vector3 | table coords to get the closest pickup to
----@param text string The text to display
----@param size? number The size of the text
----@param font? number The font of the text
----@return nil
 function ESX.Game.Utils.DrawText3D(coords, text, size, font)
     local vector = type(coords) == "vector3" and coords or vec(coords.x, coords.y, coords.z)
 
@@ -1262,8 +1074,6 @@ function ESX.Game.Utils.DrawText3D(coords, text, size, font)
     ClearDrawOrigin()
 end
 
----@param account string Account name (money/bank/black_money)
----@return table|nil
 function ESX.GetAccount(account)
     for i = 1, #ESX.PlayerData.accounts, 1 do
         if ESX.PlayerData.accounts[i].name == account then
@@ -1299,43 +1109,41 @@ AddEventHandler("onResourceStop", function(resourceName)
 end)
 -- Credits to txAdmin for the list.
 local mismatchedTypes = {
-    [`airtug`] = "automobile", -- trailer
-    [`avisa`] = "submarine", -- boat
-    [`blimp`] = "heli", -- plane
-    [`blimp2`] = "heli", -- plane
-    [`blimp3`] = "heli", -- plane
-    [`caddy`] = "automobile", -- trailer
-    [`caddy2`] = "automobile", -- trailer
-    [`caddy3`] = "automobile", -- trailer
-    [`chimera`] = "automobile", -- bike
-    [`docktug`] = "automobile", -- trailer
-    [`forklift`] = "automobile", -- trailer
-    [`kosatka`] = "submarine", -- boat
-    [`mower`] = "automobile", -- trailer
-    [`policeb`] = "bike", -- automobile
-    [`ripley`] = "automobile", -- trailer
-    [`rrocket`] = "automobile", -- bike
-    [`sadler`] = "automobile", -- trailer
-    [`sadler2`] = "automobile", -- trailer
-    [`scrap`] = "automobile", -- trailer
-    [`slamtruck`] = "automobile", -- trailer
-    [`Stryder`] = "automobile", -- bike
-    [`submersible`] = "submarine", -- boat
-    [`submersible2`] = "submarine", -- boat
-    [`thruster`] = "heli", -- automobile
-    [`towtruck`] = "automobile", -- trailer
-    [`towtruck2`] = "automobile", -- trailer
-    [`tractor`] = "automobile", -- trailer
-    [`tractor2`] = "automobile", -- trailer
-    [`tractor3`] = "automobile", -- trailer
-    [`trailersmall2`] = "trailer", -- automobile
-    [`utillitruck`] = "automobile", -- trailer
-    [`utillitruck2`] = "automobile", -- trailer
-    [`utillitruck3`] = "automobile", -- trailer
+    [`airtug`] = "automobile",
+    [`avisa`] = "submarine",
+    [`blimp`] = "heli",
+    [`blimp2`] = "heli",
+    [`blimp3`] = "heli",
+    [`caddy`] = "automobile",
+    [`caddy2`] = "automobile",
+    [`caddy3`] = "automobile",
+    [`chimera`] = "automobile",
+    [`docktug`] = "automobile",
+    [`forklift`] = "automobile",
+    [`kosatka`] = "submarine",
+    [`mower`] = "automobile",
+    [`policeb`] = "bike",
+    [`ripley`] = "automobile",
+    [`rrocket`] = "automobile",
+    [`sadler`] = "automobile",
+    [`sadler2`] = "automobile",
+    [`scrap`] = "automobile",
+    [`slamtruck`] = "automobile",
+    [`Stryder`] = "automobile",
+    [`submersible`] = "submarine",
+    [`submersible2`] = "submarine",
+    [`thruster`] = "heli",
+    [`towtruck`] = "automobile",
+    [`towtruck2`] = "automobile",
+    [`tractor`] = "automobile",
+    [`tractor2`] = "automobile",
+    [`tractor3`] = "automobile",
+    [`trailersmall2`] = "trailer",
+    [`utillitruck`] = "automobile",
+    [`utillitruck2`] = "automobile",
+    [`utillitruck3`] = "automobile",
 }
 
----@param model number|string
----@return string | boolean
 function ESX.GetVehicleTypeClient(model)
     model = type(model) == "string" and joaat(model) or model
     if not IsModelInCdimage(model) then

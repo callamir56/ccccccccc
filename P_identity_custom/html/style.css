@@ -1,3 +1,5 @@
+/*FIX CREATE Team DevKarimi*/
+
 :root {
     --pink: #ff69b4;
     --pink-bright: #ff4ba5;
@@ -92,7 +94,6 @@ input:focus, select:focus { border-color:var(--pink); box-shadow:0 0 0 2px rgba(
     .intro { min-height:126px; }
     .form-area { padding:18px; }
 }
-/* Browser-only preview: index.html?preview=1. In FiveM NUI visibility remains message-controlled. */
 body.preview-mode { background:#17101a; pointer-events:auto; }
 body.preview-mode::before, body.preview-mode::after { opacity:1; }
 body.preview-mode .card { opacity:1; visibility:visible; transform:none; }

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Locales["sl"] = {
     ["sex"] = "Spol",
     ["mom"] = "mom's face",

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local registrationLocks = {}
 
 local RESOURCE_NAME = GetCurrentResourceName()
@@ -6,24 +8,11 @@ local function log(message)
     print(('[%s] %s'):format(RESOURCE_NAME, message))
 end
 
--- Functions on es_extended's shared object and xPlayer come from another
--- resource, so they arrive as callable tables, not as Lua functions. A plain
--- type(x) == 'function' check is always false for them.
 local function isCallable(value)
     return type(value) == 'function'
         or (type(value) == 'table' and rawget(value, '__cfx_functionReference') ~= nil)
 end
 
-
--- Database layer notes (oxmysql):
--- * Use positional "?" placeholders with an array of parameters. The
---   "@name" syntax is mysql-async syntax; oxmysql silently drops "@name"
---   parameters (named-placeholders only understands ":name"), so every
---   "@param" query matched nothing / wrote NULLs.
--- * oxmysql does NOT call the callback at all when a query fails, unless
---   callback errors are enabled (see "mysql_option 'return_callback_errors'"
---   in fxmanifest.lua). The timeout below turns that silent hang into a
---   proper failure instead of leaving the player stuck forever.
 local DB_TIMEOUT_MS = 8000
 
 local function dbCall(kind, query, params, callback, convert)
@@ -79,9 +68,6 @@ local function dbCall(kind, query, params, callback, convert)
         elseif kind == 'insert' and MySQL and MySQL.Async and MySQL.Async.insert then
             MySQL.Async.insert(query, params, onResult)
         elseif GetResourceState('oxmysql') == 'started' then
-            -- Call the export the same way oxmysql's own MySQL.lua does and
-            -- pass isPromise=true so SQL errors are reported to the callback
-            -- instead of only being logged (and swallowed) by oxmysql.
             local oxmysql = exports.oxmysql
             oxmysql[kind](nil, query, params, onResult, RESOURCE_NAME, true)
         else
@@ -259,12 +245,6 @@ local function fetchUserRows(source, xPlayer, callback)
     local function trySuffix(suffixIndex)
         local candidate = candidates[suffixIndex]
         if not candidate then
-            -- All queries succeeded but no existing row was found. That is
-            -- NOT a database failure: a brand-new player has no row yet and
-            -- must be allowed to register (the INSERT path in
-            -- esx_identity_custom:registerIdentity). Only an ambiguous
-            -- suffix match is reported as a failure here, so we never
-            -- attach a new identity to the wrong character.
             callback({}, getIdentifier(xPlayer), not ambiguousSuffix)
             return
         end
@@ -364,14 +344,10 @@ local function getGroup(xPlayer)
     return trim(xPlayer.group) ~= '' and trim(xPlayer.group) or 'user'
 end
 
--- ESX is optional. When es_extended is running we resolve the player's
--- xPlayer so the registered first/last name is pushed through ESX too
--- (xPlayer.setName keeps users.name and every ESX-based HUD in sync).
 local cachedESX
 local function getESX()
     if cachedESX then return cachedESX end
 
-    -- Only cache success: es_extended may simply not have started yet.
     if GetResourceState('es_extended') ~= 'started' then return nil end
 
     local ok, esx = pcall(function()
@@ -382,7 +358,6 @@ local function getESX()
     return cachedESX
 end
 
--- Function references die with the resource that created them.
 AddEventHandler('onResourceStop', function(resource)
     if resource == 'es_extended' then cachedESX = nil end
 end)
@@ -397,10 +372,6 @@ local function getXPlayer(playerId)
     return nil
 end
 
--- ESX can still be loading the player when our identity check runs, and
--- without xPlayer the lookup misses the identifier ESX actually uses (which
--- is how duplicate users rows with a name-less "bug" row appear). Wait a
--- couple of seconds for ESX before falling back to raw identifiers.
 local function withXPlayer(playerId, callback, attempt)
     attempt = attempt or 0
     local xPlayer = getXPlayer(playerId)
@@ -409,9 +380,6 @@ local function withXPlayer(playerId, callback, attempt)
         return
     end
 
-    -- ESX has not loaded the player yet, and only xPlayer.identifier finds
-    -- their row. Give up without answering instead of reporting "not
-    -- registered"; the client asks again after 10 seconds.
     if attempt >= 16 then return end
 
     SetTimeout(500, function()
@@ -420,9 +388,6 @@ local function withXPlayer(playerId, callback, attempt)
     end)
 end
 
--- Some HUDs read the display name from users.name instead of the identity
--- columns, so keep that column equal to the registered full name as well.
--- The column check is cached because not every framework ships a name column.
 local usersNameColumnChecked = false
 local usersNameColumnExists = false
 
@@ -493,10 +458,6 @@ local function identityDataFromUser(user)
     }
 end
 
--- Every users row that belongs to this player (matched through any of the
--- player's identifiers) gets the winning identity written into it. This is
--- what heals accounts that were split across two rows: the ESX-active row
--- (no firstname) receives the name that was registered on the other row.
 local function mergeOwnedRows(rows, best)
     if not isIdentityComplete(best) then return end
 
@@ -527,10 +488,6 @@ local function mergeOwnedRows(rows, best)
     end
 end
 
--- Collects EVERY users row that belongs to this player instead of stopping
--- at the first identifier match, so identity/skin updates can be written to
--- all of them. Suffix (LIKE) matches are only accepted when they resolve to
--- a single distinct identifier, mirroring the ambiguity guard above.
 local ownedIdentifiersCache = {}
 
 local function collectOwnedUserRows(source, xPlayer, callback)
@@ -672,8 +629,6 @@ local function syncXPlayerIdentity(source, xPlayer, user, notifyRegistration, id
         fromIdentity = true
     }
 
-    -- Keep users.name in sync so HUDs/scoreboards that read the display
-    -- name column show the registered first/last name instead of the Steam name.
     if identifier and trim(identifier) ~= '' and trim(user.name) ~= fullName then
         persistDisplayName(identifier, fullName)
     end
@@ -693,10 +648,6 @@ local function syncXPlayerIdentity(source, xPlayer, user, notifyRegistration, id
     TriggerClientEvent('esx_identity_custom:identityUpdated', source, profile)
     TriggerEvent('esx_identity_custom:server:identityUpdated', source, xPlayer, profile)
 
-    -- The HUD (or ESX) may still be starting when the events above fire, so
-    -- re-send a couple of times a few seconds later. Re-resolving xPlayer on
-    -- the delayed attempts also covers the case where es_extended finished
-    -- loading after this identity sync ran.
     for _, delay in ipairs({ 3000, 10000 }) do
         SetTimeout(delay, function()
             local lateXPlayer = xPlayer or getXPlayer(source)
@@ -744,15 +695,10 @@ RegisterNetEvent('esx_identity_custom:checkIdentity', function(requestId)
             local registered = isIdentityComplete(user)
 
             if registered then
-                -- Self-heal: if the player's rows are split (one row has the
-                -- identity, the ESX-active row does not), copy the identity
-                -- into every row that is still missing it.
                 mergeOwnedRows(rows, user)
                 syncXPlayerIdentity(playerId, xPlayer, user, false, user.identifier)
             end
 
-            -- The winning row may be a row that never had a position saved
-            -- (the split account); fall back to any owned row that has one.
             local positionRow = user
             if positionRow and not (tonumber(positionRow.last_x) and tonumber(positionRow.last_y) and tonumber(positionRow.last_z)) then
                 for _, row in ipairs(rows) do
@@ -817,8 +763,6 @@ RegisterNetEvent('esx_identity_custom:registerIdentity', function(data)
 
     registrationLocks[source] = true
 
-    -- ESX owns the users row. Wait until it has loaded the player, otherwise we
-    -- cannot tell which row is theirs and would insert a second one.
     if GetResourceState('es_extended') ~= 'missing' then
         for _ = 1, 20 do
             if xPlayer then break end
@@ -856,9 +800,6 @@ RegisterNetEvent('esx_identity_custom:registerIdentity', function(data)
                 log(('WARNING: updating identity fields on all %d users rows owned by this player; no row will be deleted automatically.'):format(#rows))
             end
 
-            -- Write the identity to EVERY row the player owns (ESX may be
-            -- using a different identifier than the one registration used to
-            -- pick, which previously left the active row without a name).
             local remaining = #rows
             local failures = 0
 
@@ -888,8 +829,6 @@ RegisterNetEvent('esx_identity_custom:registerIdentity', function(data)
             return
         end
 
-        -- Prefer the identifier ESX uses so a brand-new row can never split
-        -- away from the row ESX will look up on the next join.
         local identifier = getIdentifier(xPlayer) or getIdentifierForSource(source)
         if not identifier then
             registrationLocks[source] = nil

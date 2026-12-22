@@ -1,3 +1,5 @@
+-- FIX CREATE Team DevKarimi
+
 CREATE DATABASE IF NOT EXISTS `es_extended`;
 
 ALTER DATABASE `es_extended`

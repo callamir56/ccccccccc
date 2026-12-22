@@ -1,8 +1,8 @@
+--FIX CREATE Team DevKarimi
+
 fx_version 'cerulean'
 game 'gta5'
 
--- Make oxmysql report SQL errors to our callback (result, error) instead
--- of only logging them and never calling back.
 mysql_option 'return_callback_errors'
 
 
@@ -31,4 +31,3 @@ dependencies {
     'oxmysql',
     'P_creator'
 }
-

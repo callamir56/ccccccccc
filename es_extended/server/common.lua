@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 ESX.Players = {}
 ESX.Jobs = {}
 ESX.Items = {}
@@ -12,7 +14,6 @@ Core.DatabaseConnected = false
 Core.playersByIdentifier = {}
 Core.JobsLoaded = false
 
----@type table<string, CVehicleData>
 Core.vehicles = {}
 Core.vehicleTypesByModel = {}
 

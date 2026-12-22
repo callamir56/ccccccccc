@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local Chunks = {}
 
 RegisterNUICallback("__chunk", function(data, cb)

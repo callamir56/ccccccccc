@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local npwd = GetResourceState("npwd"):find("start") and exports.npwd or nil
 
 local function checkPhone()

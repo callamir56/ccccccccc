@@ -1,18 +1,10 @@
----@diagnostic disable: duplicate-set-field
-
--- =============================================
--- MARK: Variables
--- =============================================
+--FIX CREATE Team DevKarimi
 
 Callbacks = {}
 
 Callbacks.requests = {}
 Callbacks.storage = {}
 Callbacks.id = 0
-
--- =============================================
--- MARK: Internal Functions
--- =============================================
 
 function Callbacks:Register(name, resource, cb)
     self.storage[name] = {
@@ -26,7 +18,7 @@ function Callbacks:Execute(cb, ...)
 
     if not success then
         print(("[^1ERROR^7] Failed to execute Callback with RequestId: ^5%s^7"):format(self.currentId))
-        print("^3Callback Error:^7 " .. tostring(errorString))  -- just log, don't throw
+        print("^3Callback Error:^7 " .. tostring(errorString))
         self.currentId = nil
         return
     end
@@ -80,14 +72,6 @@ function Callbacks:RecieveClient(requestId, invoker, ...)
     end
 end
 
--- =============================================
--- MARK: ESX Functions
--- =============================================
-
----@param player number playerId
----@param eventName string
----@param callback function
----@param ... any
 function ESX.TriggerClientCallback(player, eventName, callback, ...)
     local invokingResource = GetInvokingResource()
     local invoker = (invokingResource and invokingResource ~= "Unknown") and invokingResource or "es_extended"
@@ -95,10 +79,6 @@ function ESX.TriggerClientCallback(player, eventName, callback, ...)
     Callbacks:Trigger(player, eventName, callback, invoker, ...)
 end
 
----@param player number playerId
----@param eventName string
----@param ... any
----@return ...
 function ESX.AwaitClientCallback(player, eventName, ...)
     local invokingResource = GetInvokingResource()
     local invoker = (invokingResource and invokingResource ~= "Unknown") and invokingResource or "es_extended"
@@ -117,9 +97,6 @@ function ESX.AwaitClientCallback(player, eventName, ...)
     return table.unpack(p.value)
 end
 
----@param eventName string
----@param callback function
----@return nil
 function ESX.RegisterServerCallback(eventName, callback)
     local invokingResource = GetInvokingResource()
     local invoker = (invokingResource and invokingResource ~= "Unknown") and invokingResource or "es_extended"
@@ -127,15 +104,9 @@ function ESX.RegisterServerCallback(eventName, callback)
     Callbacks:Register(eventName, invoker, callback)
 end
 
----@param eventName string
----@return boolean
 function ESX.DoesServerCallbackExist(eventName)
     return Callbacks.storage[eventName] ~= nil
 end
-
--- =============================================
--- MARK: Events
--- =============================================
 
 RegisterNetEvent("esx:clientCallback", function(requestId, invoker, ...)
     Callbacks:RecieveClient(requestId, invoker, ...)

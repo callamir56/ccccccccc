@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Inventaris ( Gewicht %s / %s )",
     ["use"] = "Gebruik",
     ["give"] = "Geef",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Inventaris is vol, je kan dit niet oppakken!",
     ["threw_pickup_prompt"] = "Druk op E om op te pakken",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Laat inventaris zien",
 
-    -- Salary related
     ["received_salary"] = "Je bent betaald: €%s",
     ["received_help"] = "Je hebt je uitkering gekregen: €%s",
     ["company_nomoney"] = "Het bedrijf waar je bij werkt heeft te weinig geld om je uit te betalen.",
@@ -53,7 +52,6 @@ return {
     ["act_imp"] = "Kan actie niet uitvoeren",
     ["in_vehicle"] = "Kan actie niet uitvoeren, de speler zit in een voertuig.",
 
-    -- Commands
     ["command_bring"] = "Breng speler naar jou",
     ["command_car"] = "Spawn een voertuig",
     ["command_car_car"] = "Voertuig model of hash",
@@ -117,13 +115,9 @@ return {
     ["enabled"] = "~g~aangezet~s~",
     ["disabled"] = "~r~uitgezet~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "€%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "Dolk",
     ["weapon_bat"] = "Knuppel",
     ["weapon_battleaxe"] = "Gevechtsbijl",
@@ -142,7 +136,6 @@ return {
     ["weapon_stone_hatchet"] = "Steenbijl",
     ["weapon_switchblade"] = "Stiletto",
 
-    -- Handguns
     ["weapon_appistol"] = "AP-pistool",
     ["weapon_ceramicpistol"] = "Keramische pistool",
     ["weapon_combatpistol"] = "Gevechtspistool",
@@ -163,7 +156,6 @@ return {
     ["weapon_raypistol"] = "Up-N-Atomizer",
     ["weapon_vintagepistol"] = "Vintage Pistool",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "Aanvalsgeweer",
     ["weapon_autoshotgun"] = "Automatisch jachtgeweer",
     ["weapon_bullpupshotgun"] = "Bullpup Shotgun",
@@ -175,7 +167,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Pump Shotgun MK2",
     ["weapon_sawnoffshotgun"] = "Afgezaagd jachtgeweer",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "Aanval SMG",
     ["weapon_combatmg"] = "Gevecht MG",
     ["weapon_combatmg_mk2"] = "Combat MG MK2",
@@ -189,7 +180,6 @@ return {
     ["weapon_smg_mk2"] = "SMG MK2",
     ["weapon_raycarbine"] = "Onheilige Hellbringer",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "Geavanceerd geweer",
     ["weapon_assaultrifle"] = "Aanvalsgeweer",
     ["weapon_assaultrifle_mk2"] = "Aanvalsgeweer MK2",
@@ -202,14 +192,12 @@ return {
     ["weapon_specialcarbine"] = "Speciale karabijn",
     ["weapon_specialcarbine_mk2"] = "Speciale karabijn MK2",
 
-    -- Sniper
     ["weapon_heavysniper"] = "Zware sluipschutter",
     ["weapon_heavysniper_mk2"] = "Zware Sniper MK2",
     ["weapon_marksmanrifle"] = "Schuttersgeweer",
     ["weapon_marksmanrifle_mk2"] = "Schuttersgeweer MK2",
     ["weapon_sniperrifle"] = "Sniper Rifle",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "Compacte Launcher",
     ["weapon_firework"] = "Vuurwerkstarter",
     ["weapon_grenadelauncher"] = "Granaatwerper",
@@ -219,18 +207,15 @@ return {
     ["weapon_rpg"] = "Raketwerper",
     ["weapon_rayminigun"] = "Weduwemaker",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Metaal Detector",
     ["weapon_precisionrifle"] = "Precisiegeweer",
     ["weapon_tactilerifle"] = "Service Carbine",
 
-    -- Drug Wars DLC
     ["weapon_candycane"] = "Snoep stok",
     ["weapon_acidpackage"] = "LSD pakket",
     ["weapon_pistolxm3"] = "WM 29 Pistool",
     ["weapon_railgunxm3"] = "Railgun",
 
-    -- Thrown
     ["weapon_ball"] = "Honkbal",
     ["weapon_bzgas"] = "BZ-gas",
     ["weapon_flare"] = "Flare",
@@ -244,7 +229,6 @@ return {
     ["weapon_stickybomb"] = "Kleefbom",
     ["weapon_smokegrenade"] = "Traangas",
 
-    -- Special
     ["weapon_firebluser"] = "Brandblusser",
     ["weapon_digiscanner"] = "Digitale scanner",
     ["weapon_garbagebag"] = "Vuilniszak",
@@ -252,7 +236,6 @@ return {
     ["gadget_nightvision"] = "Nachtzicht",
     ["gadget_parachute"] = "parachute",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "basismodel",
     ["component_knuckle_pimp"] = "de pooier",
     ["component_knuckle_ballas"] = "de ballen",
@@ -341,7 +324,6 @@ return {
     ["component_shells_hollowpoint"] = "flechette schelpen",
     ["component_shells_explosive"] = "explosieve slakkenhuizen",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "ronde(n)",
     ["ammo_shells"] = "huls/(zen)",
     ["ammo_charge"] = "charge",
@@ -361,7 +343,6 @@ return {
     ["ammo_flare"] = "flare(s)",
     ["ammo_flaregun"] = "flare(s)",
 
-    -- Weapon Tints
     ["tint_default"] = "standaard skin",
     ["tint_green"] = "groene skin",
     ["tint_gold"] = "goude skin",
@@ -370,7 +351,6 @@ return {
     ["tint_lspd"] = "blauwe skin",
     ["tint_orange"] = "oranje skin",
     ["tint_platinum"] = "platina skin",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "klassiek zwart",
     ["tint_classic_gray"] = "klassiek grijs",
     ["tint_classic_two_tone"] = "klassiek twee-tonig",

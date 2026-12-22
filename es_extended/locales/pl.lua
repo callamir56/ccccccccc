@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "ekwipunek %s / %s",
     ["use"] = "użyj",
     ["give"] = "daj",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "nie możesz tego podnieść, gdyż masz pełny ekwipunek!",
     ["threw_pickup_prompt"] = "naciśnij E aby podnieść",
 
-    -- Key mapping
     ["keymap_showinventory"] = "pokaż ekwipunek",
 
-    -- Salary related
     ["received_salary"] = "otrzymałeś/aś wynagrodzenie: %s$",
     ["received_help"] = "otrzymałeś/aś zapomogę: $%s",
     ["company_nomoney"] = "firma, w której pracujesz, jest zbyt biedna, by wypłacić twoją pensję",
@@ -53,7 +52,6 @@ return {
     ["in_vehicle"] = "nie możesz przekazywać przedmiotów w pojeździe",
     ["not_in_vehicle"] = "Cannot Perform Action, Player isn't in a vehicle",
 
-    -- Commands
     ["command_car"] = "przywołaj pojazd",
     ["command_car_car"] = "nazwa lub hash przywołanego pojazdu",
     ["command_cardel"] = "usuń pojazd w pobliżu",
@@ -109,11 +107,9 @@ return {
     ["command_giveammo_weapon"] = "Weapon name",
     ["command_giveammo_ammo"] = "Ammo Quantity",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "$%s",
 
-    -- Weapons
     ["weapon_knife"] = "nóż",
     ["weapon_nightstick"] = "pałka",
     ["weapon_hammer"] = "młotek",
@@ -188,9 +184,8 @@ return {
     ["gadget_parachute"] = "spadochron",
     ["weapon_flare"] = "pistolet sygnałowy",
     ["weapon_doubleaction"] = "double-Action Revolver",
-    ["weapon_heavyrifle"] = "Heavy Rifle", -- Not Translated
+    ["weapon_heavyrifle"] = "Heavy Rifle",
 
-    -- Weapon Components
     ["component_clip_default"] = "domyślny tłumik",
     ["component_clip_extended"] = "rozszerzony tłumik",
     ["component_clip_drum"] = "magazynek bębnowy",
@@ -202,13 +197,11 @@ return {
     ["component_grip"] = "uchwyt",
     ["component_luxary_finish"] = "luksusowe wykończenie broni",
 
-    -- Drug Wars DLC
-    ["weapon_candycane"] = "Candy Cane",     -- not translated
-    ["weapon_acidpackage"] = "Acid Package", -- not translated
-    ["weapon_pistolxm3"] = "WM 29 Pistol",   -- not translated
-    ["weapon_railgunxm3"] = "Railgun",       -- not translated
+    ["weapon_candycane"] = "Candy Cane",
+    ["weapon_acidpackage"] = "Acid Package",
+    ["weapon_pistolxm3"] = "WM 29 Pistol",
+    ["weapon_railgunxm3"] = "Railgun",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "nabój/oi",
     ["ammo_shells"] = "pocisk(ów)",
     ["ammo_charge"] = "naładowania",
@@ -228,7 +221,6 @@ return {
     ["ammo_flare"] = "flara/y",
     ["ammo_flaregun"] = "flara/y",
 
-    -- Weapon Tints
     ["tint_default"] = "domyślny skin",
     ["tint_green"] = "zielony skin",
     ["tint_gold"] = "złoty skin",
@@ -237,7 +229,6 @@ return {
     ["tint_lspd"] = "niebieski skin",
     ["tint_orange"] = "pomarańczowy skin",
     ["tint_platinum"] = "platynowy skin",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "klasyczna czerń",
     ["tint_classic_gray"] = "klasyczny szary",
     ["tint_classic_two_tone"] = "klasyczny dwutonowy",

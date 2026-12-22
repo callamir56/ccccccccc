@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Locales["pl"] = {
     ["sex"] = "płeć",
     ["mom"] = "twarz matki",

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Actions = {}
 Actions._index = Actions
 
@@ -190,7 +192,6 @@ function Actions:TrackSeat()
 end
 
 function Actions:TrackWeapon()
-    ---@type number|false
     local newWeapon = GetSelectedPedWeapon(ESX.PlayerData.ped)
     newWeapon = newWeapon ~= `WEAPON_UNARMED` and newWeapon or false
 

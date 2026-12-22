@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 ESX.RegisterCommand(
     { "setcoords", "tp" },
     {'intern','helper','headadmin','admin','moderator','manager','gamemaster', 'administrator','supervisor','developer' , 'owner'},
@@ -65,68 +67,6 @@ local upgrades = Config.SpawnVehMaxUpgrades and {
     modArmor = false,
     windowTint = 0,
 } or {}
-
---[[ESX.RegisterCommand(
-    "car",
-    "admin",
-    function(xPlayer, args, showError)
-        if not xPlayer then
-            return showError("[^1ERROR^7] The xPlayer value is nil")
-        end
-
-        local playerPed = GetPlayerPed(xPlayer.source)
-        local playerCoords = GetEntityCoords(playerPed)
-        local playerHeading = GetEntityHeading(playerPed)
-        local playerVehicle = GetVehiclePedIsIn(playerPed, false)
-
-        if not args.car or type(args.car) ~= "string" then
-            args.car = "adder"
-        end
-
-        if playerVehicle then
-            DeleteEntity(playerVehicle)
-        end
-
-        if Config.AdminLogging then
-            ESX.DiscordLogFields("UserActions", "Spawn Car /car Triggered!", "pink", {
-                { name = "Player", value = xPlayer and xPlayer.name or "Server Console", inline = true },
-                { name = "ID", value = xPlayer and xPlayer.source or "Unknown ID", inline = true },
-                { name = "Vehicle", value = args.car, inline = true },
-            })
-        end
-
-        ESX.OneSync.SpawnVehicle(args.car, playerCoords, playerHeading, upgrades, function(networkId)
-            if networkId then
-                local vehicle = NetworkGetEntityFromNetworkId(networkId)
-                for _ = 1, 20 do
-                    Wait(0)
-                    SetPedIntoVehicle(playerPed, vehicle, -1)
-
-                    if GetVehiclePedIsIn(playerPed, false) == vehicle then
-                        break
-                    end
-                end
-                if GetVehiclePedIsIn(playerPed, false) ~= vehicle then
-                    showError("[^1ERROR^7] The player could not be seated in the vehicle")
-                end
-            end
-        end)
-    end,
-    false,
-    {
-        help = TranslateCap("command_car"),
-        validate = false,
-        arguments = {
-            { name = "car", validate = false, help = TranslateCap("command_car_car"), type = "string" },
-        },
-    }
-)--]]
-
-
-
-
-
-
 
 ESX.RegisterCommand(
     { "cardel", "dv" },
@@ -567,29 +507,6 @@ ESX.RegisterCommand("saveall",  {'developer'}, function()
     Core.SavePlayers()
 end, true, { help = TranslateCap("command_saveall") })
 
---[[ESX.RegisterCommand("group", {'admin','moderator','manager','gamemaster', 'developer'}, function(xPlayer, _, _)
-    print(("%s, you are currently: ^5%s^0"):format(xPlayer.getName(), xPlayer.getGroup()))
-end, true)
-
-ESX.RegisterCommand("job", {'admin','moderator','manager','gamemaster', 'developer'}, function(xPlayer, _, _)
-	local job = xPlayer.getJob()
-
-    print(("%s, your job is: ^5%s^0 - ^5%s^0 - ^5%s^0"):format(xPlayer.getName(), job.name, job.grade_label, job.onDuty and "On Duty" or "Off Duty"))
-end, false)
-
-ESX.RegisterCommand("info",{'admin','moderator','manager','gamemaster', 'developer'}, function(xPlayer)
-    local job = xPlayer.getJob().name
-    print(("^2ID: ^5%s^0 | ^2Name: ^5%s^0 | ^2Group: ^5%s^0 | ^2Job: ^5%s^0"):format(xPlayer.source, xPlayer.getName(), xPlayer.getGroup(), job))
-end, false)
-
-ESX.RegisterCommand("playtime", {'admin','moderator','manager','gamemaster', 'developer'}, function(xPlayer)
-    local playtime = xPlayer.getPlayTime()
-    local days = math.floor(playtime / 86400)
-    local hours = math.floor((playtime % 86400) / 3600)
-    local minutes = math.floor((playtime % 3600) / 60)
-    print(("Playtime: ^5%s^0 Days | ^5%s^0 Hours | ^5%s^0 Minutes"):format(days, hours, minutes))
-end, false)--]]
-
 ESX.RegisterCommand("coords",{'intern','helper','admin','headadmin','moderator','administrator','supervisor','manager','gamemaster','developer' , 'owner'}, function(xPlayer)
     local ped = GetPlayerPed(xPlayer.source)
     local coords = GetEntityCoords(ped, false)
@@ -739,7 +656,7 @@ ESX.RegisterCommand("noclip", {'admin','headadmin','moderator','administrator','
 end, false)
 
 ESX.RegisterCommand("players", {'developer'}, function()
-    local xPlayers = ESX.GetExtendedPlayers() -- Returns all xPlayers
+    local xPlayers = ESX.GetExtendedPlayers()
     print(("^5%s^2 online player(s)^0"):format(#xPlayers))
     for i = 1, #xPlayers do
         local xPlayer = xPlayers[i]

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 if Config.CustomInventory ~= "ox" then return end
 
 MySQL.ready(function()
@@ -12,7 +14,6 @@ MySQL.ready(function()
     end)
 end)
 
----@diagnostic disable-next-line: duplicate-set-field
 ESX.GetItemLabel = function(item)
     item = exports.ox_inventory:Items(item)
     if item then

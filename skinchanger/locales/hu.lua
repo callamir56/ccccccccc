@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Locales["hu"] = {
     ["sex"] = "Nem",
     ["mom"] = "Anyja arca",

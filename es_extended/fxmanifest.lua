@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 fx_version 'cerulean'
 
 game 'gta5'
@@ -29,7 +31,6 @@ server_scripts {
 	'server/functions.lua',
 	'server/modules/onesync.lua',
 	'server/modules/paycheck.lua',
-    -- 'server/modules/addcar.lua',
 	'server/main.lua',
 	'server/modules/commands.lua',
 

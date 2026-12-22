@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Inventář ( Váha %s / %s )",
     ["use"] = "Použít",
     ["give"] = "Darovat",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Kapsy máš plné, nemůžeš sebrat!",
     ["threw_pickup_prompt"] = "Zmáčkni E pro sebrání!",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Otevřít inventář",
 
-    -- Salary related
     ["received_salary"] = "Obdržel jsi: $%s",
     ["received_help"] = "Obdržel jsi svůj podíl: $%s",
     ["company_nomoney"] = "Firma kde pracujete je příliš chudá, aby vám zaplatila",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "Nelze provést, hráč je v autě",
     ["not_in_vehicle"] = "Cannot Perform Action, Player isn't in a vehicle",
 
-    -- Commands
     ["command_bring"] = "Přivolat si hráče k sobě",
     ["command_car"] = "Spawnout vozidlo",
     ["command_car_car"] = "Zadej jméno vozidla nebo spawnname",
@@ -115,13 +113,9 @@ return {
     ["command_giveammo_weapon"] = "Název zbraně",
     ["command_giveammo_ammo"] = "Počet nábojů",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "£%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "Dýka",
     ["weapon_bat"] = "Baseballová pálka",
     ["weapon_battleaxe"] = "Bitevní sekera",
@@ -140,7 +134,6 @@ return {
     ["weapon_stone_hatchet"] = "Kamenná sekera",
     ["weapon_switchblade"] = "Vystřelovací nůž",
 
-    -- Handguns
     ["weapon_appistol"] = "AP pistol",
     ["weapon_ceramicpistol"] = "Ceramic pistol",
     ["weapon_combatpistol"] = "Combat pistol",
@@ -161,7 +154,6 @@ return {
     ["weapon_raypistol"] = "Up-N-Atomizer",
     ["weapon_vintagepistol"] = "Vintage Pistol",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "Assault Shotgun",
     ["weapon_autoshotgun"] = "Auto Shotgun",
     ["weapon_bullpupshotgun"] = "Bullpup Shotgun",
@@ -173,7 +165,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Pump Shotgun MK2",
     ["weapon_sawnoffshotgun"] = "Sawed Off Shotgun",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "Assault SMG",
     ["weapon_combatmg"] = "Combat MG",
     ["weapon_combatmg_mk2"] = "Combat MG MK2",
@@ -187,7 +178,6 @@ return {
     ["weapon_smg_mk2"] = "SMG MK2",
     ["weapon_raycarbine"] = "Unholy Hellbringer",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "Advanced Rifle",
     ["weapon_assaultrifle"] = "Assault Rifle",
     ["weapon_assaultrifle_mk2"] = "Assault Rifle MK2",
@@ -199,16 +189,14 @@ return {
     ["weapon_militaryrifle"] = "Military Rifle",
     ["weapon_specialcarbine"] = "Special Carbine",
     ["weapon_specialcarbine_mk2"] = "Special Carbine MK2",
-    ["weapon_heavyrifle"] = "Heavy Rifle", -- Not Translated
+    ["weapon_heavyrifle"] = "Heavy Rifle",
 
-    -- Sniper
     ["weapon_heavysniper"] = "Heavy Sniper",
     ["weapon_heavysniper_mk2"] = "Heavy Sniper MK2",
     ["weapon_marksmanrifle"] = "Marksman Rifle",
     ["weapon_marksmanrifle_mk2"] = "Marksman Rifle MK2",
     ["weapon_sniperrifle"] = "Sniper Rifle",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "Compact Launcher",
     ["weapon_firework"] = "Firework Launcher",
     ["weapon_grenadelauncher"] = "Grenade Launcher",
@@ -218,18 +206,15 @@ return {
     ["weapon_rpg"] = "Rocket Launcher",
     ["weapon_rayminigun"] = "Widowmaker",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Detektor kovu",
     ["weapon_precisionrifle"] = "Precision Rifle",
     ["weapon_tactilerifle"] = "Service Carbine",
 
-    -- Drug Wars DLC
-    ["weapon_candycane"] = "Candy Cane",     -- not translated
-    ["weapon_acidpackage"] = "Acid Package", -- not translated
-    ["weapon_pistolxm3"] = "WM 29 Pistol",   -- not translated
-    ["weapon_railgunxm3"] = "Railgun",       -- not translated
+    ["weapon_candycane"] = "Candy Cane",
+    ["weapon_acidpackage"] = "Acid Package",
+    ["weapon_pistolxm3"] = "WM 29 Pistol",
+    ["weapon_railgunxm3"] = "Railgun",
 
-    -- Thrown
     ["weapon_ball"] = "Míček",
     ["weapon_bzgas"] = "Smrtící slzný plyn",
     ["weapon_flare"] = "Světlice",
@@ -243,7 +228,6 @@ return {
     ["weapon_stickybomb"] = "C4",
     ["weapon_smokegrenade"] = "Slzný plyn",
 
-    -- Special
     ["weapon_fireextinguisher"] = "Hasící přístroj",
     ["weapon_digiscanner"] = "Skener",
     ["weapon_garbagebag"] = "Odpadkový pytel",
@@ -251,7 +235,6 @@ return {
     ["gadget_nightvision"] = "Noční vidění",
     ["gadget_parachute"] = "Padák",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "base Model",
     ["component_knuckle_pimp"] = "the Pimp",
     ["component_knuckle_ballas"] = "the Ballas",
@@ -340,7 +323,6 @@ return {
     ["component_shells_hollowpoint"] = "flechette Shells",
     ["component_shells_explosive"] = "explosive Slug Shells",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "round(s)",
     ["ammo_shells"] = "shell(s)",
     ["ammo_charge"] = "charge",
@@ -360,7 +342,6 @@ return {
     ["ammo_flare"] = "flare(s)",
     ["ammo_flaregun"] = "flare(s)",
 
-    -- Weapon Tints
     ["tint_default"] = "default skin",
     ["tint_green"] = "green skin",
     ["tint_gold"] = "gold skin",
@@ -369,7 +350,6 @@ return {
     ["tint_lspd"] = "blue skin",
     ["tint_orange"] = "orange skin",
     ["tint_platinum"] = "platinum skin",
-    -- MK2 Weapon Tints
     ["tint_classic_gray"] = "klasická šedá",
     ["tint_classic_two_tone"] = "klasická dvoutónová",
     ["tint_classic_white"] = "klasická bílá",

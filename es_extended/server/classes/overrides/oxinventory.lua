@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local Inventory
 
 if Config.CustomInventory ~= "ox" then return end

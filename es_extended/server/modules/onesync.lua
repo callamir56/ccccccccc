@@ -1,10 +1,7 @@
+--FIX CREATE Team DevKarimi
+
 ESX.OneSync = {}
 
----@param source number|vector3
----@param closest boolean
----@param distance? number
----@param ignore? table
----@param routingBucket? number
 local function getNearbyPlayers(source, closest, distance, ignore, routingBucket)
     local result = {}
     local count = 0
@@ -63,29 +60,14 @@ local function getNearbyPlayers(source, closest, distance, ignore, routingBucket
     return result
 end
 
----@param source vector3|number playerId or vector3 coordinates
----@param maxDistance number
----@param ignore? table playerIds to ignore, where the key is playerId and value is true
----@param routingBucket? number
 function ESX.OneSync.GetPlayersInArea(source, maxDistance, ignore, routingBucket)
     return getNearbyPlayers(source, false, maxDistance, ignore, routingBucket)
 end
 
----@param source vector3|number playerId or vector3 coordinates
----@param maxDistance number
----@param ignore? table playerIds to ignore, where the key is playerId and value is true
----@param routingBucket? number
 function ESX.OneSync.GetClosestPlayer(source, maxDistance, ignore, routingBucket)
     return getNearbyPlayers(source, true, maxDistance, ignore, routingBucket)
 end
 
----@param vehicleModel number|string
----@param coords vector3|table
----@param heading number
----@param vehicleProperties table
----@param cb? fun(netId: number)
----@param vehicleType string?
----@return number? netId
 function ESX.OneSync.SpawnVehicle(vehicleModel, coords, heading, vehicleProperties, cb, vehicleType)
     if cb and not ESX.IsFunctionReference(cb) then
         error("Invalid callback function")
@@ -139,7 +121,6 @@ function ESX.OneSync.SpawnVehicle(vehicleModel, coords, heading, vehicleProperti
             end
         end
 
-        -- luacheck: ignore
         SetEntityOrphanMode(createdVehicle, 2)
         local networkId = NetworkGetNetworkIdFromEntity(createdVehicle)
         Entity(createdVehicle).state:set("VehicleProperties", vehicleProperties, true)
@@ -152,11 +133,6 @@ function ESX.OneSync.SpawnVehicle(vehicleModel, coords, heading, vehicleProperti
     end
 end
 
----@param model number|string
----@param coords vector3|table
----@param heading number
----@param cb? fun(netId: number)
----@return number? netId
 function ESX.OneSync.SpawnObject(model, coords, heading, cb)
     if type(model) == "string" then
         model = joaat(model)
@@ -205,11 +181,6 @@ function ESX.OneSync.SpawnObject(model, coords, heading, cb)
     end
 end
 
----@param model number|string
----@param coords vector3|table
----@param heading number
----@param cb? fun(netId: number)
----@return number? netId
 function ESX.OneSync.SpawnPed(model, coords, heading, cb)
     if type(model) == "string" then
         model = joaat(model)
@@ -255,11 +226,6 @@ function ESX.OneSync.SpawnPed(model, coords, heading, cb)
     end
 end
 
----@param model number|string
----@param vehicle number entityId
----@param seat number
----@param cb? fun(netId: number)
----@return number? netId
 function ESX.OneSync.SpawnPedInVehicle(model, vehicle, seat, cb)
     if type(model) == "string" then
         model = joaat(model)
@@ -322,26 +288,14 @@ local function getNearbyEntities(entities, coords, modelFilter, maxDistance, isP
     return nearbyEntities
 end
 
----@param coords vector3
----@param maxDistance number
----@param modelFilter table models to ignore, where the key is the model hash and the value is true
----@return table
 function ESX.OneSync.GetPedsInArea(coords, maxDistance, modelFilter)
     return getNearbyEntities(GetAllPeds(), coords, modelFilter, maxDistance, true)
 end
 
----@param coords vector3
----@param maxDistance number
----@param modelFilter table models to ignore, where the key is the model hash and the value is true
----@return table
 function ESX.OneSync.GetObjectsInArea(coords, maxDistance, modelFilter)
     return getNearbyEntities(GetAllObjects(), coords, modelFilter, maxDistance)
 end
 
----@param coords vector3
----@param maxDistance number
----@param modelFilter table | nil models to ignore, where the key is the model hash and the value is true
----@return table
 function ESX.OneSync.GetVehiclesInArea(coords, maxDistance, modelFilter)
     return getNearbyEntities(GetAllVehicles(), coords, modelFilter, maxDistance)
 end
@@ -365,23 +319,14 @@ local function getClosestEntity(entities, coords, modelFilter, isPed)
     return NetworkGetNetworkIdFromEntity(closestEntity), distance, closestCoords
 end
 
----@param coords vector3
----@param modelFilter table models to ignore, where the key is the model hash and the value is true
----@return number entityId, number distance, vector3 coords
 function ESX.OneSync.GetClosestPed(coords, modelFilter)
     return getClosestEntity(GetAllPeds(), coords, modelFilter, true)
 end
 
----@param coords vector3
----@param modelFilter table models to ignore, where the key is the model hash and the value is true
----@return number entityId, number distance, vector3 coords
 function ESX.OneSync.GetClosestObject(coords, modelFilter)
     return getClosestEntity(GetAllObjects(), coords, modelFilter)
 end
 
----@param coords vector3
----@param modelFilter table models to ignore, where the key is the model hash and the value is true
----@return number entityId, number distance, vector3 coords
 function ESX.OneSync.GetClosestVehicle(coords, modelFilter)
     return getClosestEntity(GetAllVehicles(), coords, modelFilter)
 end

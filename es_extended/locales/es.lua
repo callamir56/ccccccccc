@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Inventario (Peso %s / %s)",
     ["use"] = "Usar",
     ["give"] = "Dar",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "¡Inventario lleno, no se puede recoger!",
     ["threw_pickup_prompt"] = "Pulsa E para recoger",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Mostrar inventario",
 
-    -- Salary related
     ["received_salary"] = "Has cobrado: $%s",
     ["received_help"] = "Has cobrado tu subsidio: $%s",
     ["company_nomoney"] = "La empresa para la que trabajas es demasiado pobre para pagarte el sueldo",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "No se puede realizar la acción, el jugador está en un vehículo",
     ["not_in_vehicle"] = "No se puede realizar la acción, el jugador no está en un vehículo",
 
-    -- Commands
     ["command_bring"] = "Traer jugador hacia ti",
     ["command_car"] = "Generar un vehículo",
     ["command_car_car"] = "Modelo o hash del vehículo",
@@ -127,13 +125,9 @@ return {
     ["enabled"] = "~g~activado~s~",
     ["disabled"] = "~r~desactivado~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ".",
     ["locale_currency"] = "%s€",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "Daga",
     ["weapon_bat"] = "Bate",
     ["weapon_battleaxe"] = "Hacha de guerra",
@@ -152,7 +146,6 @@ return {
     ["weapon_stone_hatchet"] = "Hacha de piedra",
     ["weapon_switchblade"] = "Navaja automática",
 
-    -- Handguns
     ["weapon_appistol"] = "Pistola PA",
     ["weapon_ceramicpistol"] = "Pistola de cerámica",
     ["weapon_combatpistol"] = "Pistola de combate",
@@ -173,7 +166,6 @@ return {
     ["weapon_raypistol"] = "Pistola de Rayos",
     ["weapon_vintagepistol"] = "Pistola vintage",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "Escopeta de asalto",
     ["weapon_autoshotgun"] = "Escopeta automática",
     ["weapon_bullpupshotgun"] = "Escopeta bullpup",
@@ -185,7 +177,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Escopeta de corredera Mk2",
     ["weapon_sawnoffshotgun"] = "Escopeta recortada",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "Subfusil de asalto",
     ["weapon_combatmg"] = "Ametralladora de combate",
     ["weapon_combatmg_mk2"] = "Ametralladora de combate Mk2",
@@ -200,7 +191,6 @@ return {
     ["weapon_raycarbine"] = "Carabina de Rayos",
     ["weapon_tecpistol"] = "Subfusil táctico",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "Fusil avanzado",
     ["weapon_assaultrifle"] = "Fusil de asalto",
     ["weapon_assaultrifle_mk2"] = "Fusil de asalto Mk2",
@@ -215,14 +205,12 @@ return {
     ["weapon_heavyrifle"] = "Fusil pesado",
     ["weapon_battlerifle"] = "Fusil de combate",
 
-    -- Sniper
     ["weapon_heavysniper"] = "Francotirador pesado",
     ["weapon_heavysniper_mk2"] = "Francotirador pesado Mk2",
     ["weapon_marksmanrifle"] = "Fusil de tirador",
     ["weapon_marksmanrifle_mk2"] = "Fusil de tirador Mk2",
     ["weapon_sniperrifle"] = "Fusil de francotirador",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "Lanzagranadas compacto",
     ["weapon_firework"] = "Lanzador de pirotecnia",
     ["weapon_grenadelauncher"] = "Lanzagranadas",
@@ -232,25 +220,20 @@ return {
     ["weapon_rpg"] = "Lanzacohetes",
     ["weapon_rayminigun"] = "Ametralladora de rayos",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Detector de metales",
     ["weapon_precisionrifle"] = "Fusil de precisión",
     ["weapon_tactilerifle"] = "Carabina de servicio",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "Bastón de caramelo",
     ["weapon_acidpackage"] = "Paquete de ácido",
     ["weapon_pistolxm3"] = "Pistola WM 29",
     ["weapon_railgunxm3"] = "Cañón de riel",
 
-    -- Chop Shop DLC
     ["weapon_snowlauncher"] = "Lanzador de nieve",
     ["weapon_hackingdevice"] = "Dispositivo de hackeo",
 
-    -- Bottom Dollar Bounties DLC
     ["weapon_stunrod"] = "Porra eléctrica",
 
-    -- Thrown
     ["weapon_ball"] = "Pelota de béisbol",
     ["weapon_bzgas"] = "Gas BZ",
     ["weapon_flare"] = "Bengala",
@@ -264,7 +247,6 @@ return {
     ["weapon_stickybomb"] = "Bomba lapa",
     ["weapon_smokegrenade"] = "Granada de humo",
 
-    -- Special
     ["weapon_fireextinguisher"] = "Extintor",
     ["weapon_digiscanner"] = "Escáner digital",
     ["weapon_garbagebag"] = "Bolsa de basura",
@@ -272,7 +254,6 @@ return {
     ["gadget_nightvision"] = "Visión nocturna",
     ["gadget_parachute"] = "Paracaídas",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "Modelo base",
     ["component_knuckle_pimp"] = "El Chulo",
     ["component_knuckle_ballas"] = "Los Ballas",
@@ -361,7 +342,6 @@ return {
     ["component_shells_hollowpoint"] = "Cartuchos de perdigones expansivos",
     ["component_shells_explosive"] = "Cartuchos de postas explosivas",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "proyectil(es)",
     ["ammo_shells"] = "cartucho(s)",
     ["ammo_charge"] = "carga(s)",
@@ -381,7 +361,6 @@ return {
     ["ammo_flare"] = "bengala(s)",
     ["ammo_flaregun"] = "bengala(s)",
 
-    -- Weapon Tints
     ["tint_default"] = "Diseño por defecto",
     ["tint_green"] = "Diseño verde",
     ["tint_gold"] = "Diseño dorado",
@@ -390,7 +369,6 @@ return {
     ["tint_lspd"] = "Diseño LSPD",
     ["tint_orange"] = "Diseño naranja",
     ["tint_platinum"] = "Diseño platino",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "Negro clásico",
     ["tint_classic_gray"] = "Gris clásico",
     ["tint_classic_two_tone"] = "Dos tonos clásico",

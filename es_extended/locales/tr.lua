@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Envanter ( Ağırlık %s / %s )",
     ["use"] = "Kullan",
     ["give"] = "Ver",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Envanter Dolu, Alınamaz!",
     ["threw_pickup_prompt"] = "Almak İçin E'ye Basın",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Envanteri Göster",
 
-    -- Salary related
     ["received_salary"] = "Maaşınız Ödendi: $%s",
     ["received_help"] = "Yardım Çekiniz Ödendi: $%s",
     ["company_nomoney"] = "Çalıştığınız Şirket Maaşınızı Ödeyebilecek Kadar Zengin Değil",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "İşlem Yapılamaz, Oyuncu Araçta",
     ["not_in_vehicle"] = "İşlem Yapılamaz, Oyuncu Araçta Değil",
 
-    -- Commands
     ["command_bring"] = "Oyuncuyu Yanınıza Getir",
     ["command_car"] = "Araç Spawn Et",
     ["command_car_car"] = "Araç Modeli veya Hash",
@@ -125,13 +123,9 @@ return {
     ["enabled"] = "~g~Aktif Edildi~s~",
     ["disabled"] = "~r~Pasif Edildi~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "£%s",
 
-    -- Silahlar
-
-    -- Melee
     ["weapon_dagger"] = "Kılıç",
     ["weapon_bat"] = "Sopa",
     ["weapon_battleaxe"] = "Savaş Balta",
@@ -150,7 +144,6 @@ return {
     ["weapon_stone_hatchet"] = "Taş Balta",
     ["weapon_switchblade"] = "Dönme Bıçağı",
 
-    -- Tabancalar
     ["weapon_appistol"] = "AP Tabancası",
     ["weapon_ceramicpistol"] = "Seramik Tabanca",
     ["weapon_combatpistol"] = "Savaş Tabancası",
@@ -171,7 +164,6 @@ return {
     ["weapon_raypistol"] = "Atomizer Tabancası",
     ["weapon_vintagepistol"] = "Vintage Tabanca",
 
-    -- Av Tüfekleri
     ["weapon_assaultshotgun"] = "Saldırı Tüfeği",
     ["weapon_autoshotgun"] = "Otomatik Tüfek",
     ["weapon_bullpupshotgun"] = "Bullpup Tüfeği",
@@ -183,7 +175,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Pompalı Tüfek MK2",
     ["weapon_sawnoffshotgun"] = "Kısa Namlu Tüfek",
 
-    -- SMG ve LMG
     ["weapon_assaultsmg"] = "Saldırı SMG",
     ["weapon_combatmg"] = "Savaş MG",
     ["weapon_combatmg_mk2"] = "Savaş MG MK2",
@@ -197,7 +188,6 @@ return {
     ["weapon_smg_mk2"] = "SMG MK2",
     ["weapon_raycarbine"] = "Unholy Hellbringer",
 
-    -- Tüfekler
     ["weapon_advancedrifle"] = "İleri Düzey Tüfeği",
     ["weapon_assaultrifle"] = "Saldırı Tüfeği",
     ["weapon_assaultrifle_mk2"] = "Saldırı Tüfeği MK2",
@@ -211,14 +201,12 @@ return {
     ["weapon_specialcarbine_mk2"] = "Özel Carbine MK2",
     ["weapon_heavyrifle"] = "Ağır Tüfek",
 
-    -- Keskin Nişancı
     ["weapon_heavysniper"] = "Ağır Keskin Nişancı",
     ["weapon_heavysniper_mk2"] = "Ağır Keskin Nişancı MK2",
     ["weapon_marksmanrifle"] = "Keskin Nişancı Tüfeği",
     ["weapon_marksmanrifle_mk2"] = "Keskin Nişancı Tüfeği MK2",
     ["weapon_sniperrifle"] = "Keskin Nişancı Tüfeği",
 
-    -- Ağır / Roket Atıcılar
     ["weapon_compactlauncher"] = "Kompakt Roket Atıcı",
     ["weapon_firework"] = "Havai Fişek Atıcı",
     ["weapon_grenadelauncher"] = "El Bombası Atıcı",
@@ -228,18 +216,15 @@ return {
     ["weapon_rpg"] = "Roket Atıcı",
     ["weapon_rayminigun"] = "Widowmaker",
 
-    -- Suçlu Girişimleri DLC
     ["weapon_metaldetector"] = "Metal Dedektörü",
     ["weapon_precisionrifle"] = "Keskin Nişancı Tüfeği",
     ["weapon_tactilerifle"] = "Hizmet Karabina",
 
-    -- Uyuşturucu Savaşları DLC
     ["weapon_candycane"] = "Şeker Kamışı",
     ["weapon_acidpackage"] = "Asit Paketi",
     ["weapon_pistolxm3"] = "Pistol8 x3m",
     ["weapon_railgunxm3"] = "Raylı Silah",
 
-    -- Atılan Silahlar
     ["weapon_ball"] = "Beyzbol Topu",
     ["weapon_bzgas"] = "BZ Gazı",
     ["weapon_flare"] = "Duman Fişeği",
@@ -253,7 +238,6 @@ return {
     ["weapon_stickybomb"] = "Yapışkan Bomba",
     ["weapon_smokegrenade"] = "Gözyaşı Gazı",
 
-    -- Özel
     ["weapon_fireextinguisher"] = "Yangın Söndürücü",
     ["weapon_digiscanner"] = "Dijital Tarayıcı",
     ["weapon_garbagebag"] = "Çöp Torbası",
@@ -261,7 +245,6 @@ return {
     ["gadget_nightvision"] = "Gece Görüşü",
     ["gadget_parachute"] = "Paraşüt",
 
-    -- Silah Bileşenleri
     ["component_knuckle_base"] = "Temel Model",
     ["component_knuckle_pimp"] = "Fahişe",
     ["component_knuckle_ballas"] = "Ballas",
@@ -350,7 +333,6 @@ return {
     ["component_shells_hollowpoint"] = "Flechette Mühimmat",
     ["component_shells_explosive"] = "Patlayıcı Slug Mühimmat",
 
-    -- Silah Mermileri
     ["ammo_rounds"] = "Dişli(ler)",
     ["ammo_shells"] = "Kovan(lar)",
     ["ammo_charge"] = "Şarjör",
@@ -370,7 +352,6 @@ return {
     ["ammo_flare"] = "Duman Fişek(leri)",
     ["ammo_flaregun"] = "Duman Fişek(leri)",
 
-    -- Silah Renkleri
     ["tint_default"] = "Varsayılan Kaplama",
     ["tint_green"] = "Yeşil Kaplama",
     ["tint_gold"] = "Altın Kaplama",

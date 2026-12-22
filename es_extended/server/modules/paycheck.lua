@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 function StartPayCheck()
     CreateThread(function()
         while true do
@@ -10,9 +12,8 @@ function StartPayCheck()
 
                 if xPlayer.paycheckEnabled then
                     if salary > 0 then
-                        if job == "unemployed" then -- unemployed
+                        if job == "unemployed" then
                             xPlayer.addAccountMoney("bank", salary, "Welfare Check")
-                            --TriggerClientEvent("esx:showAdvancedNotification", player, TranslateCap("bank"), TranslateCap("received_paycheck"), TranslateCap("received_help", salary), "CHAR_BANK_MAZE", 9)
                             if Config.LogPaycheck then
                                 ESX.DiscordLogFields("Paycheck", "Paycheck - Unemployment Benefits", "green", {
                                     { name = "Player", value = xPlayer.name, inline = true },
@@ -20,11 +21,11 @@ function StartPayCheck()
                                     { name = "Amount", value = salary, inline = true },
                                 })
                             end
-                        elseif Config.EnableSocietyPayouts then -- possibly a society
+                        elseif Config.EnableSocietyPayouts then
                             TriggerEvent("esx_society:getSociety", xPlayer.job.name, function(society)
-                                if society ~= nil then -- verified society
+                                if society ~= nil then
                                     TriggerEvent("esx_addonaccount:getSharedAccount", society.account, function(account)
-                                        if account.money >= salary then -- does the society money to pay its employees?
+                                        if account.money >= salary then
                                             xPlayer.addAccountMoney("bank", salary, "Paycheck")
                                             account.removeMoney(salary)
                                             if Config.LogPaycheck then
@@ -35,12 +36,10 @@ function StartPayCheck()
                                                 })
                                             end
 
-                                           -- TriggerClientEvent("esx:showAdvancedNotification", player, TranslateCap("bank"), TranslateCap("received_paycheck"), TranslateCap("received_salary", salary), "CHAR_BANK_MAZE", 9)
                                         else
-                                            --TriggerClientEvent("esx:showAdvancedNotification", player, TranslateCap("bank"), "", TranslateCap("company_nomoney"), "CHAR_BANK_MAZE", 1)
                                         end
                                     end)
-                                else -- not a society
+                                else
                                     xPlayer.addAccountMoney("bank", salary, "Paycheck")
                                     if Config.LogPaycheck then
                                         ESX.DiscordLogFields("Paycheck", "Paycheck - " .. jobLabel, "green", {
@@ -49,10 +48,9 @@ function StartPayCheck()
                                             { name = "Amount", value = salary, inline = true },
                                         })
                                     end
-                                    --TriggerClientEvent("esx:showAdvancedNotification", player, TranslateCap("bank"), TranslateCap("received_paycheck"), TranslateCap("received_salary", salary), "CHAR_BANK_MAZE", 9)
                                 end
                             end)
-                        else -- generic job
+                        else
                             xPlayer.addAccountMoney("bank", salary, "Paycheck")
                             if Config.LogPaycheck then
                                 ESX.DiscordLogFields("Paycheck", "Paycheck - Generic", "green", {
@@ -61,7 +59,6 @@ function StartPayCheck()
                                     { name = "Amount", value = salary, inline = true },
                                 })
                             end
-                            --TriggerClien-fication", player, TranslateCap("bank"), TranslateCap("received_paycheck"), TranslateCap("received_salary", salary), "CHAR_BANK_MAZE", 9)
                         end
                     end
                 end

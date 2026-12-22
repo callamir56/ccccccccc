@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Inventaire ( Poids %s / %s )",
     ["use"] = "Utiliser",
     ["give"] = "Donner",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Votre inventaire est plein, vous ne pouvez donc pas ramasser cela!",
     ["threw_pickup_prompt"] = "Appuyez sur E pour ramasser",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Afficher l'inventaire",
 
-    -- Salary related
     ["received_salary"] = "Vous avez reçu votre salaire: $%s",
     ["received_help"] = "Vous avez reçu une aide de l'état: $%s",
     ["company_nomoney"] = "Votre entreprise n'a pas assez d'argent pour vous payer",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "Action impossible, le joueur est dans un véhicule",
     ["not_in_vehicle"] = "Action impossible, le joueur n'est pas dans un véhicule",
 
-    -- Commands
     ["command_bring"] = "Téléporter un joueur sur vous",
     ["command_car"] = "Faire appaitre un véhicule",
     ["command_car_car"] = "Nom ou hash du véhicule",
@@ -127,13 +125,9 @@ return {
     ["enabled"] = "~g~activé~s~",
     ["disabled"] = "~r~désactivé~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = " ",
     ["locale_currency"] = "$%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "Dague",
     ["weapon_bat"] = "Batte",
     ["weapon_battleaxe"] = "Hache de combat",
@@ -152,7 +146,6 @@ return {
     ["weapon_stone_hatchet"] = "Hachette en pierre",
     ["weapon_switchblade"] = "Couteau à cran d'arrêt",
 
-    -- Handguns
     ["weapon_appistol"] = "Pistolet automatique",
     ["weapon_ceramicpistol"] = "Pistolet en céramique",
     ["weapon_combatpistol"] = "Pistolet de combat",
@@ -173,7 +166,6 @@ return {
     ["weapon_raypistol"] = "Atomiseur",
     ["weapon_vintagepistol"] = "Pistolet vintage",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "Fusil d'assaut",
     ["weapon_autoshotgun"] = "Fusil à pompe automatique",
     ["weapon_bullpupshotgun"] = "Fusil à pompe Bullpup",
@@ -185,7 +177,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Fusil à pompe MK2",
     ["weapon_sawnoffshotgun"] = "Fusil à canon scié",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "SMG s'assaut",
     ["weapon_combatmg"] = "MG de combat",
     ["weapon_combatmg_mk2"] = "MG de combat MK2",
@@ -199,7 +190,6 @@ return {
     ["weapon_smg_mk2"] = "SMG MK2",
     ["weapon_raycarbine"] = "Carabine à rayons",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "Fusil avancé",
     ["weapon_assaultrifle"] = "Fusil d'assaut",
     ["weapon_assaultrifle_mk2"] = "Fusil d'assaut MK2",
@@ -213,14 +203,12 @@ return {
     ["weapon_specialcarbine_mk2"] = "Carabine spéciale MK2",
     ["weapon_heavyrifle"] = "Fusil lourd",
 
-    -- Sniper
     ["weapon_heavysniper"] = "Sniper lourd",
     ["weapon_heavysniper_mk2"] = "Sniper lourd MK2",
     ["weapon_marksmanrifle"] = "Fusil Marksman",
     ["weapon_marksmanrifle_mk2"] = "Fusil Marksman MK2",
     ["weapon_sniperrifle"] = "Fusil sniper",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "Lanceur compacte",
     ["weapon_firework"] = "Lanceur de feu d'artifice",
     ["weapon_grenadelauncher"] = "Lanceur de grenade",
@@ -230,18 +218,15 @@ return {
     ["weapon_rpg"] = "Lanceur de rockette",
     ["weapon_rayminigun"] = "Exterminateur",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Détecteur de métaux",
     ["weapon_precisionrifle"] = "Fusil de précision",
     ["weapon_tactilerifle"] = "Carabine tactique",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "Sucre d'orge",
     ["weapon_acidpackage"] = "Paquet d'acide",
     ["weapon_pistolxm3"] = "Pistolet 8 x3m",
     ["weapon_railgunxm3"] = "Fusil électro-magnétique",
 
-    -- Thrown
     ["weapon_ball"] = "Base-ball",
     ["weapon_bzgas"] = "Gaz BZ",
     ["weapon_flare"] = "Fusée éclairante",
@@ -255,7 +240,6 @@ return {
     ["weapon_stickybomb"] = "Bombe collante",
     ["weapon_smokegrenade"] = "Gaz lacrymogène",
 
-    -- Special
     ["weapon_fireextinguisher"] = "Extincteur",
     ["weapon_digiscanner"] = "Scanner",
     ["weapon_garbagebag"] = "Sac d'ordures",
@@ -263,7 +247,6 @@ return {
     ["gadget_nightvision"] = "Vision nocturne",
     ["gadget_parachute"] = "Parachute",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "Modèle par défaut",
     ["component_knuckle_pimp"] = "le Pimp",
     ["component_knuckle_ballas"] = "le Ballas",
@@ -352,7 +335,6 @@ return {
     ["component_shells_hollowpoint"] = "Coque à fléchettes",
     ["component_shells_explosive"] = "Coque à limaces explosives",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "cartouche(s)",
     ["ammo_shells"] = "obus",
     ["ammo_charge"] = "charge·s",
@@ -372,7 +354,6 @@ return {
     ["ammo_flare"] = "fusée·s éclairante·s",
     ["ammo_flaregun"] = "fusée·s",
 
-    -- Weapon Tints
     ["tint_default"] = "skin par défaut",
     ["tint_green"] = "skin vert",
     ["tint_gold"] = "skin doré",
@@ -381,7 +362,6 @@ return {
     ["tint_lspd"] = "skin bleu",
     ["tint_orange"] = "skin orange",
     ["tint_platinum"] = "skin platine",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "noir classique",
     ["tint_classic_gray"] = "gris classique",
     ["tint_classic_two_tone"] = "deux tons classiques",

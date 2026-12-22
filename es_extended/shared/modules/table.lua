@@ -1,8 +1,7 @@
+--FIX CREATE Team DevKarimi
+
 ESX.Table = {}
 
--- nil proof alternative to #table
----@param t table
----@return number
 function ESX.Table.SizeOf(t)
     local count = 0
 
@@ -13,8 +12,6 @@ function ESX.Table.SizeOf(t)
     return count
 end
 
----@param t table
----@return table
 function ESX.Table.Set(t)
     local set = {}
     for _, v in ipairs(t) do
@@ -23,9 +20,6 @@ function ESX.Table.Set(t)
     return set
 end
 
----@param t table
----@param value any
----@return number
 function ESX.Table.IndexOf(t, value)
     for i = 1, #t, 1 do
         if t[i] == value then
@@ -36,9 +30,6 @@ function ESX.Table.IndexOf(t, value)
     return -1
 end
 
----@param t table
----@param value any
----@return number
 function ESX.Table.LastIndexOf(t, value)
     for i = #t, 1, -1 do
         if t[i] == value then
@@ -49,9 +40,6 @@ function ESX.Table.LastIndexOf(t, value)
     return -1
 end
 
----@param t table
----@param cb function
----@return any
 function ESX.Table.Find(t, cb)
     for i = 1, #t, 1 do
         if cb(t[i]) then
@@ -62,9 +50,6 @@ function ESX.Table.Find(t, cb)
     return nil
 end
 
----@param t table
----@param cb function
----@return number
 function ESX.Table.FindIndex(t, cb)
     for i = 1, #t, 1 do
         if cb(t[i]) then
@@ -75,9 +60,6 @@ function ESX.Table.FindIndex(t, cb)
     return -1
 end
 
----@param t table
----@param cb function
----@return table
 function ESX.Table.Filter(t, cb)
     local newTable = {}
 
@@ -90,9 +72,6 @@ function ESX.Table.Filter(t, cb)
     return newTable
 end
 
----@param t table
----@param cb function
----@return table
 function ESX.Table.Map(t, cb)
     local newTable = {}
 
@@ -103,8 +82,6 @@ function ESX.Table.Map(t, cb)
     return newTable
 end
 
----@param t table
----@return table
 function ESX.Table.Reverse(t)
     local newTable = {}
 
@@ -115,8 +92,6 @@ function ESX.Table.Reverse(t)
     return newTable
 end
 
----@param t table
----@return table
 function ESX.Table.Clone(t)
     if type(t) ~= "table" then
         return t
@@ -138,9 +113,6 @@ function ESX.Table.Clone(t)
     return target
 end
 
----@param t1 table
----@param t2 table
----@return table
 function ESX.Table.Concat(t1, t2)
     local t3 = ESX.Table.Clone(t1)
 
@@ -151,9 +123,6 @@ function ESX.Table.Concat(t1, t2)
     return t3
 end
 
----@param t table
----@param sep string
----@return string
 function ESX.Table.Join(t, sep)
     local str = ""
 
@@ -169,9 +138,6 @@ function ESX.Table.Join(t, sep)
 end
 
 -- Credits: https://github.com/JonasDev99/qb-garages/blob/b0335d67cb72a6b9ac60f62a87fb3946f5c2f33d/server/main.lua#L5
----@param tab table
----@param val any
----@return boolean
 function ESX.Table.TableContains(tab, val)
     if type(val) == "table" then
         for _, value in pairs(tab) do
@@ -191,20 +157,13 @@ function ESX.Table.TableContains(tab, val)
 end
 
 -- Credit: https://stackoverflow.com/a/15706820
--- Description: sort function for pairs
----@param t table
----@param order function
----@return function
 function ESX.Table.Sort(t, order)
-    -- collect the keys
     local keys = {}
 
     for k, _ in pairs(t) do
         keys[#keys + 1] = k
     end
 
-    -- if order function given, sort by it by passing the table and keys a, b,
-    -- otherwise just sort the keys
     if order then
         table.sort(keys, function(a, b)
             return order(t, a, b)
@@ -213,7 +172,6 @@ function ESX.Table.Sort(t, order)
         table.sort(keys)
     end
 
-    -- return the iterator function
     local i = 0
 
     return function()
@@ -224,8 +182,6 @@ function ESX.Table.Sort(t, order)
     end
 end
 
----@param t table
----@return Array
 function ESX.Table.ToArray(t)
     local array = {}
     for _, v in pairs(t) do
@@ -234,8 +190,6 @@ function ESX.Table.ToArray(t)
     return array
 end
 
----@param t table
----@return table
 function ESX.Table.Wipe(t)
     return table.wipe(t)
 end

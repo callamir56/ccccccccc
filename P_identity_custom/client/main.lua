@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local isRegistered = false
 local hasSkin = false
 local firstTimeFlow = false
@@ -87,8 +89,6 @@ local function mergeIdentity(primary, fallback)
     return merged
 end
 
--- Every HUD reads the profile with a different key (name / fullName /
--- firstname ...), so always send the same object with ALL key variants.
 local function buildProfile(identity)
     return {
         fullName = identity.fullName,
@@ -131,10 +131,6 @@ local function syncIdentityLocally(rawIdentity)
     return true
 end
 
--- Keep the HUD in sync: it can restart while we play, and the very first
--- events can fire before the HUD resource has finished loading. Re-sending
--- the last known profile every few seconds makes the registered first/last
--- name win over the Steam name in every case.
 CreateThread(function()
     while true do
         Wait(10000)

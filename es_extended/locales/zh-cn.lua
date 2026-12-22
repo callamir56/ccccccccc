@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "物品栏 (负重 %s / %s)",
     ["use"] = "使用",
     ["give"] = "赠予",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "物品栏已满, 无法拾取!",
     ["threw_pickup_prompt"] = "键下 [E] 拾取",
 
-    -- Key mapping
     ["keymap_showinventory"] = "显示物品栏",
 
-    -- Salary related
     ["received_salary"] = "您已收到工资: ¥%s",
     ["received_help"] = "您已领取补助金: ¥%s",
     ["company_nomoney"] = "雇佣方资金不足, 无法支付薪资",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "目标处于载具中, 操作中止",
     ["not_in_vehicle"] = "目标未在载具内, 操作中止",
 
-    -- Commands
     ["command_bring"] = "将目标玩家传送至当前位置",
     ["command_car"] = "生成指定载具",
     ["command_car_car"] = "载具模型名称或哈希值",
@@ -127,13 +125,9 @@ return {
     ["enabled"] = "~g~已激活~s~",
     ["disabled"] = "~r~已禁用~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "¥%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "古骑兵匕首",
     ["weapon_bat"] = "棒球棍",
     ["weapon_battleaxe"] = "战斧",
@@ -152,7 +146,6 @@ return {
     ["weapon_stone_hatchet"] = "石斧",
     ["weapon_switchblade"] = "弹簧刀",
 
-    -- Handguns
     ["weapon_appistol"] = "穿甲手枪",
     ["weapon_ceramicpistol"] = "陶瓷手枪",
     ["weapon_combatpistol"] = "战斗手枪",
@@ -173,7 +166,6 @@ return {
     ["weapon_raypistol"] = "原子堡手枪",
     ["weapon_vintagepistol"] = "老式手枪",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "突击霰弹枪",
     ["weapon_autoshotgun"] = "半自动霰弹枪",
     ["weapon_bullpupshotgun"] = "无托式霰弹枪",
@@ -185,7 +177,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "泵动式霰弹枪-MK2",
     ["weapon_sawnoffshotgun"] = "短管霰弹枪",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "突击冲锋枪",
     ["weapon_combatmg"] = "战斗机枪",
     ["weapon_combatmg_mk2"] = "战斗机枪-MK2",
@@ -200,7 +191,6 @@ return {
     ["weapon_raycarbine"] = "不洁使者",
     ["weapon_tecpistol"] = "战术冲锋枪",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "高级步枪",
     ["weapon_assaultrifle"] = "突击步枪",
     ["weapon_assaultrifle_mk2"] = "突击步枪-MK2",
@@ -215,14 +205,12 @@ return {
     ["weapon_heavyrifle"] = "重型步枪",
     ["weapon_battlerifle"] = "战斗步枪",
 
-    -- Sniper
     ["weapon_heavysniper"] = "重型狙击步枪",
     ["weapon_heavysniper_mk2"] = "重型狙击步枪-MK2",
     ["weapon_marksmanrifle"] = "射手步枪",
     ["weapon_marksmanrifle_mk2"] = "射手步枪-MK2",
     ["weapon_sniperrifle"] = "狙击步枪",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "紧凑型榴弹发射器",
     ["weapon_firework"] = "烟花发射器",
     ["weapon_grenadelauncher"] = "榴弹发射器",
@@ -232,25 +220,20 @@ return {
     ["weapon_rpg"] = "火箭炮",
     ["weapon_rayminigun"] = "寡妇制造者",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "金属探测器",
     ["weapon_precisionrifle"] = "精确步枪",
     ["weapon_tactilerifle"] = "制式卡宾步枪",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "糖果手杖",
     ["weapon_acidpackage"] = "酸液包",
     ["weapon_pistolxm3"] = "战术手枪-x3m",
     ["weapon_railgunxm3"] = "电磁轨道炮",
 
-    -- Chop Shop DLC
     ["weapon_snowlauncher"] = "雪球发射器",
     ["weapon_hackingdevice"] = "黑客设备",
 
-    -- Bottom Dollar Bounties DLC
     ["weapon_stunrod"] = "电击棒",
 
-    -- Thrown
     ["weapon_ball"] = "棒球",
     ["weapon_bzgas"] = "毒气弹",
     ["weapon_flare"] = "信号棒",
@@ -264,7 +247,6 @@ return {
     ["weapon_stickybomb"] = "黏弹",
     ["weapon_smokegrenade"] = "催泪瓦斯",
 
-    -- Special
     ["weapon_fireextinguisher"] = "灭火器",
     ["weapon_digiscanner"] = "数位扫描仪",
     ["weapon_garbagebag"] = "垃圾袋",
@@ -272,7 +254,6 @@ return {
     ["gadget_nightvision"] = "夜视仪",
     ["gadget_parachute"] = "降落伞",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "基础",
     ["component_knuckle_pimp"] = "皮条客",
     ["component_knuckle_ballas"] = "巴拉斯帮",
@@ -361,7 +342,6 @@ return {
     ["component_shells_hollowpoint"] = "箭形弹",
     ["component_shells_explosive"] = "高爆独头弹",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "发子弹",
     ["ammo_shells"] = "发霰弹",
     ["ammo_charge"] = "发能量",
@@ -381,7 +361,6 @@ return {
     ["ammo_flare"] = "发信号弹",
     ["ammo_flaregun"] = "发信号弹",
 
-    -- Weapon Tints
     ["tint_default"] = "默认涂装",
     ["tint_green"] = "绿色涂装",
     ["tint_gold"] = "金色涂装",
@@ -390,7 +369,6 @@ return {
     ["tint_lspd"] = "警用蓝色涂装",
     ["tint_orange"] = "橙色涂装",
     ["tint_platinum"] = "铂金涂装",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "经典黑",
     ["tint_classic_gray"] = "经典灰",
     ["tint_classic_two_tone"] = "经典双色",

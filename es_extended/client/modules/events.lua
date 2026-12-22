@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local pickups = {}
 
 RegisterNetEvent("esx:requestModel", function(model)
@@ -124,7 +126,6 @@ AddEventHandler("esx:restoreLoadout", function()
     end
 end)
 
----@diagnostic disable-next-line: param-type-mismatch
 AddStateBagChangeHandler("VehicleProperties", nil, function(bagName, _, value)
     if not value then
         return
@@ -313,8 +314,6 @@ function StartServerSyncLoops()
     if Config.CustomInventory then return end
 
     local currentWeapon = {
-        ---@type number
-        ---@diagnostic disable-next-line: assign-type-mismatch
         hash = `WEAPON_UNARMED`,
         ammo = 0,
     }
@@ -411,7 +410,6 @@ if not Config.CustomInventory then
     end)
 end
 
------ Admin commands from esx_adminplus
 RegisterNetEvent("esx:tpm", function()
     local GetEntityCoords = GetEntityCoords
     local GetGroundZFor_3dCoord = GetGroundZFor_3dCoord
@@ -431,7 +429,6 @@ RegisterNetEvent("esx:tpm", function()
             return "marker"
         end
 
-        -- Fade screen to hide how clients get teleported.
         DoScreenFadeOut(650)
         while not IsScreenFadedOut() do
             Wait(0)
@@ -441,8 +438,6 @@ RegisterNetEvent("esx:tpm", function()
         local vehicle = GetVehiclePedIsIn(ped, false)
         local oldCoords = GetEntityCoords(ped)
 
-        -- Unpack coords instead of having to unpack them while iterating.
-        -- 825.0 seems to be the max a player can reach while 0.0 being the lowest.
         local x, y, groundZ, Z_START = coords["x"], coords["y"], 850.0, 950.0
         local found = false
         FreezeEntityPosition(vehicle > 0 and vehicle or ped, true)
@@ -472,7 +467,6 @@ RegisterNetEvent("esx:tpm", function()
                 Wait(0)
             end
 
-            -- Get ground coord. As mentioned in the natives, this only works if the client is in render distance.
             found, groundZ = GetGroundZFor_3dCoord(x, y, z, false)
             if found then
                 Wait(0)
@@ -482,18 +476,14 @@ RegisterNetEvent("esx:tpm", function()
             Wait(0)
         end
 
-        -- Remove black screen once the loop has ended.
         DoScreenFadeIn(650)
         FreezeEntityPosition(vehicle > 0 and vehicle or ped, false)
 
         if not found then
-            -- If we can't find the coords, set the coords to the old ones.
-            -- We don't unpack them before since they aren't in a loop and only called once.
             SetPedCoordsKeepVehicle(ped, oldCoords["x"], oldCoords["y"], oldCoords["z"] - 1.0)
             ESX.ShowNotification(TranslateCap("tpm_success"), "success")
         end
 
-        -- If Z coord was found, set coords in found coords.
         SetPedCoordsKeepVehicle(ped, x, y, groundZ)
         ESX.ShowNotification(TranslateCap("tpm_success"), "success")
     end)
@@ -601,7 +591,6 @@ ESX.SecureNetEvent('esx:updatePlayerData', function(key, val)
 	ESX.SetPlayerData(key, val)
 end)
 
----@param command string
 ESX.SecureNetEvent("esx:executeCommand", function(command)
     ExecuteCommand(command)
 end)

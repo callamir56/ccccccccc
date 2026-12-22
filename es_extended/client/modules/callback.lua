@@ -1,19 +1,10 @@
----@diagnostic disable: duplicate-set-field
-
--- =============================================
--- MARK: Variables
--- =============================================
+--FIX CREATE Team DevKarimi
 
 Callbacks = {}
 
 Callbacks.requests = {}
 Callbacks.storage = {}
 Callbacks.id = 0
-
--- =============================================
--- MARK: Internal Functions
--- =============================================
-
 
 function Callbacks:Register(name, resource, cb)
     self.storage[name] = {
@@ -75,14 +66,6 @@ function Callbacks:ClientRecieve(eventName, requestId, invoker, ...)
     self:Execute(callback, requestId, returnCb, ...)
 end
 
--- =============================================
--- MARK: ESX Functions
--- =============================================
-
----@param eventName string
----@param callback function
----@param ... any
----@return nil
 function ESX.TriggerServerCallback(eventName, callback, ...)
     local invokingResource = GetInvokingResource()
     local invoker = (invokingResource and invokingResource ~= "unknown") and invokingResource or "es_extended"
@@ -90,9 +73,6 @@ function ESX.TriggerServerCallback(eventName, callback, ...)
     Callbacks:Trigger(eventName, callback, invoker, ...)
 end
 
----@param eventName string
----@param ... any
----@return ...
 function ESX.AwaitServerCallback(eventName, ...)
     local invokingResource = GetInvokingResource()
     local invoker = (invokingResource and invokingResource ~= "unknown") and invokingResource or "es_extended"
@@ -100,7 +80,6 @@ function ESX.AwaitServerCallback(eventName, ...)
     local p = Callbacks:Trigger(eventName, false, invoker, ...)
     if not p then return end
 
-    -- if the server callback takes longer than 15 seconds to respond, reject the promise
     SetTimeout(15000, function()
         if p.state == "pending" then
             p:reject("Server Callback Timed Out")
@@ -119,15 +98,9 @@ function ESX.RegisterClientCallback(eventName, callback)
     Callbacks:Register(eventName, invoker, callback)
 end
 
----@param eventName string
----@return boolean
 function ESX.DoesClientCallbackExist(eventName)
     return Callbacks.storage[eventName] ~= nil
 end
-
--- =============================================
--- MARK: Events
--- =============================================
 
 ESX.SecureNetEvent("esx:serverCallback", function(...)
     Callbacks:ServerRecieve(...)

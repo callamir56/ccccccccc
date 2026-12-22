@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "מלאי ( משקל %s / %s )",
     ["use"] = "השתמש",
     ["give"] = "תן",
@@ -36,10 +37,8 @@ return {
     ["threw_weapon_already"] = "כבר יש לך נשק זה",
     ["threw_cannot_pickup"] = "המלאי מלא, לא ניתן לאסוף!",
     ["threw_pickup_prompt"] = "לחץ E כדי לאסוף",
-    -- Key mapping
     ["keymap_showinventory"] = "הצג מלאי",
 
-    -- Salary related
     ["received_salary"] = "קיבלת שכר: $%s",
     ["received_help"] = "קיבלת הטבה: $%s",
     ["company_nomoney"] = "החברה בה אתה עובד אינה יכולה לשלם לך את השכר",
@@ -53,7 +52,6 @@ return {
     ["in_vehicle"] = "לא ניתן לבצע פעולה, השחקן ברכב",
     ["not_in_vehicle"] = "לא ניתן לבצע פעולה, השחקן לא ברכב",
 
-    -- Commands
     ["command_bring"] = "הבא שחקן אליך",
     ["command_car"] = "צור רכב",
     ["command_car_car"] = "דגם הרכב או האש",
@@ -124,13 +122,9 @@ return {
     ["enabled"] = "~g~מאופשר~s~",
     ["disabled"] = "~r~מנוטרל~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "₪%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "סכין",
     ["weapon_bat"] = "כותרת",
     ["weapon_battleaxe"] = "גרזן קרב",
@@ -148,7 +142,6 @@ return {
     ["weapon_poolcue"] = "מקל בריכה",
     ["weapon_stone_hatchet"] = "גרזן אבן",
     ["weapon_switchblade"] = "סכין קפיצית",
-    -- Handguns
     ["weapon_appistol"] = "אקדח AP",
     ["weapon_ceramicpistol"] = "אקדח קרמי",
     ["weapon_combatpistol"] = "אקדח קרב",
@@ -169,7 +162,6 @@ return {
     ["weapon_raypistol"] = "Up-N-Atomizer",
     ["weapon_vintagepistol"] = "אקדח וינטג",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "רובה סטורם",
     ["weapon_autoshotgun"] = "רובה אוטומטי",
     ["weapon_bullpupshotgun"] = "רובה Bullpup",
@@ -181,7 +173,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "רובה פומפה MK2",
     ["weapon_sawnoffshotgun"] = "רובה חתוך",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "רובה סטורם SMG",
     ["weapon_combatmg"] = "רובה סטורם MG",
     ["weapon_combatmg_mk2"] = "רובה סטורם MG MK2",
@@ -194,7 +185,6 @@ return {
     ["weapon_smg"] = "רובה מכונה",
     ["weapon_smg_mk2"] = "רובה מכונה MK2",
     ["weapon_raycarbine"] = "רובה אור",
-    -- Rifles
     ["weapon_advancedrifle"] = "רובה מתקדם",
     ["weapon_assaultrifle"] = "רובה סטורם",
     ["weapon_assaultrifle_mk2"] = "רובה סטורם MK2",
@@ -208,14 +198,12 @@ return {
     ["weapon_specialcarbine_mk2"] = "רובה קרבין מיוחד MK2",
     ["weapon_heavyrifle"] = "רובה כבד",
 
-    -- Sniper
     ["weapon_heavysniper"] = "רובה צלפים כבד",
     ["weapon_heavysniper_mk2"] = "רובה צלפים כבד MK2",
     ["weapon_marksmanrifle"] = "רובה צלפים",
     ["weapon_marksmanrifle_mk2"] = "רובה צלפים MK2",
     ["weapon_sniperrifle"] = "רובה צלפים",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "משגר קומפקטי",
     ["weapon_firework"] = "משגר זיקוקים",
     ["weapon_grenadelauncher"] = "משגר רימונים",
@@ -225,17 +213,14 @@ return {
     ["weapon_rpg"] = "משגר רקטות",
     ["weapon_rayminigun"] = "Widowmaker",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "גלאי מתכות",
     ["weapon_precisionrifle"] = "רובה דיוק",
     ["weapon_tactilerifle"] = "רובה טקטילי",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "מקל סוכר",
     ["weapon_acidpackage"] = "חומצה",
     ["weapon_pistolxm3"] = "אקדח xm3",
     ["weapon_railgunxm3"] = "רובה רכבת xm3",
-    -- Thrown
     ["weapon_ball"] = "כדור בייסבול",
     ["weapon_bzgas"] = "גז BZ",
     ["weapon_flare"] = "זיקוק",
@@ -249,7 +234,6 @@ return {
     ["weapon_stickybomb"] = "פצצה דביקה",
     ["weapon_smokegrenade"] = "גז דמעות",
 
-    -- Special
     ["weapon_fireextinguisher"] = "מטף כיבוי",
     ["weapon_digiscanner"] = "סורק דיגיטלי",
     ["weapon_garbagebag"] = "שקית זבל",
@@ -257,7 +241,6 @@ return {
     ["gadget_nightvision"] = "ראיה לילית",
     ["gadget_parachute"] = "צניחה",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "דגם בסיסי",
     ["component_knuckle_pimp"] = "הפימפ",
     ["component_knuckle_ballas"] = "הבאלס",
@@ -344,7 +327,6 @@ return {
     ["component_shells_hollowpoint"] = "גלעינים חדים",
     ["component_shells_explosive"] = "גלעינים מתפוצצים",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "כדור(ים)",
     ["ammo_shells"] = "גלעין(ים)",
     ["ammo_charge"] = "טעינה",
@@ -364,7 +346,6 @@ return {
     ["ammo_flare"] = "זיקוק/ים",
     ["ammo_flaregun"] = "זיקוק/ים",
 
-    -- Weapon Tints
     ["tint_default"] = "צבע רגיל",
     ["tint_green"] = "צבע ירוק",
     ["tint_gold"] = "צבע זהב",
@@ -373,7 +354,6 @@ return {
     ["tint_lspd"] = "צבע כחול",
     ["tint_orange"] = "צבע כתום",
     ["tint_platinum"] = "צבע פלטינה",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "שחור קלאסי",
     ["tint_classic_gray"] = "אפור קלאסי",
     ["tint_classic_two_tone"] = "קלאסי דו-גוני",

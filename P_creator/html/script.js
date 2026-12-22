@@ -1,3 +1,5 @@
+//FIX CREATE Team DevKarimi
+
 const app = document.getElementById('app');
 const catList = document.getElementById('catList');
 const controls = document.getElementById('controls');

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local Charset = {}
 
 for i = 48, 57 do
@@ -20,16 +22,12 @@ CreateThread(function()
     end
 end)
 
----@param length number
----@return string
 function ESX.GetRandomString(length)
     math.randomseed(GetGameTimer())
 
     return length > 0 and ESX.GetRandomString(length - 1) .. Charset[math.random(1, #Charset)] or ""
 end
 
----@param key? string Key pair to get specific value of config
----@return unknown Returns the whole config if no key is passed, or a specific value
 function ESX.GetConfig(key)
     if key then
         return Config[key]
@@ -38,8 +36,6 @@ function ESX.GetConfig(key)
     return Config
 end
 
----@param weaponName string
----@return number, table
 function ESX.GetWeapon(weaponName)
     weaponName = string.upper(weaponName)
 
@@ -49,22 +45,16 @@ function ESX.GetWeapon(weaponName)
     return index, Config.Weapons[index]
 end
 
----@param weaponHash number
----@return table
 function ESX.GetWeaponFromHash(weaponHash)
     weaponHash = type(weaponHash) == "string" and joaat(weaponHash) or weaponHash
 
     return weaponsByHash[weaponHash]
 end
 
----@param byHash boolean
----@return table
 function ESX.GetWeaponList(byHash)
     return byHash and weaponsByHash or Config.Weapons
 end
 
----@param weaponName string
----@return string
 function ESX.GetWeaponLabel(weaponName)
     weaponName = string.upper(weaponName)
 
@@ -74,9 +64,6 @@ function ESX.GetWeaponLabel(weaponName)
     return Config.Weapons[index].label or ""
 end
 
----@param weaponName string
----@param weaponComponent string
----@return ESXWeaponComponent?
 function ESX.GetWeaponComponent(weaponName, weaponComponent)
     weaponName = string.upper(weaponName)
 
@@ -84,16 +71,12 @@ function ESX.GetWeaponComponent(weaponName, weaponComponent)
     local weapon = Config.Weapons[weaponsByName[weaponName]]
 
     for _, component in ipairs(weapon.components) do
-        ---@cast component ESXWeaponComponent
         if component.name == weaponComponent then
             return component
         end
     end
 end
 
----@param table table
----@param nb? number
----@return string
 function ESX.DumpTable(table, nb)
     if nb == nil then
         nb = 0
@@ -126,16 +109,10 @@ function ESX.DumpTable(table, nb)
     end
 end
 
----@param value any
----@param numDecimalPlaces? number
----@return number
 function ESX.Round(value, numDecimalPlaces)
     return ESX.Math.Round(value, numDecimalPlaces)
 end
 
----@param value string
----@param ... any
----@return boolean, string?
 function ESX.ValidateType(value, ...)
     local types = { ... }
     if #types == 0 then return true end
@@ -143,7 +120,7 @@ function ESX.ValidateType(value, ...)
     local mapType = {}
     for i = 1, #types, 1 do
         local validateType = types[i]
-        assert(type(validateType) == "string", "bad argument types, only expected string") -- should never use anyhing else than string
+        assert(type(validateType) == "string", "bad argument types, only expected string")
         mapType[validateType] = true
     end
 
@@ -161,8 +138,6 @@ function ESX.ValidateType(value, ...)
     return true
 end
 
----@param ... any
----@return boolean
 function ESX.AssertType(...)
     local matches, errorMessage = ESX.ValidateType(...)
 
@@ -171,17 +146,12 @@ function ESX.AssertType(...)
     return matches
 end
 
----@param val unknown
 function ESX.IsFunctionReference(val)
     local typeVal = type(val)
 
     return typeVal == "function" or (typeVal == "table" and type(getmetatable(val)?.__call) == "function")
 end
 
----@param conditionFunc function A function that is repeatedly called until it returns a truthy value or the timeout is exceeded.
----@param errorMessage? string Optional. If set, an error will be thrown with this message if the condition is not met within the timeout. If not set, no error will be thrown.
----@param timeoutMs? number Optional. The maximum time to wait (in milliseconds) for the condition to be met. Defaults to 1000ms.
----@return boolean, any: Returns success status and the returned value of the condition function.
 function ESX.Await(conditionFunc, errorMessage, timeoutMs)
     timeoutMs = timeoutMs or 1000
 
@@ -193,7 +163,6 @@ function ESX.Await(conditionFunc, errorMessage, timeoutMs)
         error("Condition Function should be a function reference.")
     end
 
-    -- since errorMessage is optional, we only validate it if the user provided it.
     if errorMessage then
         ESX.AssertType(errorMessage, "string", "errorMessage should be a string.")
     end
@@ -217,9 +186,6 @@ function ESX.Await(conditionFunc, errorMessage, timeoutMs)
     return false
 end
 
----@param str string
----@param allowDigits boolean? Allow numbers if necessary
----@return boolean
 function ESX.IsValidLocaleString(str, allowDigits)
     if not ESX.ValidateType(str, 'string') then
         return false
@@ -228,23 +194,23 @@ function ESX.IsValidLocaleString(str, allowDigits)
     local locale = string.lower(Config.Locale)
 
     local defaultRanges ={
-        {0x0041, 0x005A}, -- Basic Latin uppercase
-        {0x0061, 0x007A}, -- Basic Latin lowercase
-        {0x0020, 0x0020}, -- Space
-        {0x002D, 0x002D}, -- Dash
-        {0x00C0, 0x02AF}  -- Latin Extended
+        {0x0041, 0x005A},
+        {0x0061, 0x007A},
+        {0x0020, 0x0020},
+        {0x002D, 0x002D},
+        {0x00C0, 0x02AF}
     }
 
     if allowDigits then
-        defaultRanges[#defaultRanges + 1] = {0x0030, 0x0039} -- 0-9 Numbers
+        defaultRanges[#defaultRanges + 1] = {0x0030, 0x0039}
     end
 
     local localeRanges = {
-        ["el"] = { {0x0370, 0x03FF} }, -- Greek
-        ["sr"] ={ {0x0400, 0x04FF} }, -- Cyrillic
-        ["he"] ={ {0x05D0, 0x05EA} }, -- Hebrew letters
+        ["el"] = { {0x0370, 0x03FF} },
+        ["sr"] ={ {0x0400, 0x04FF} },
+        ["he"] ={ {0x05D0, 0x05EA} },
         ["ar"] = {
-            {0x0620, 0x063F}, -- Arabic
+            {0x0620, 0x063F},
             {0x0641, 0x064A},
             {0x066E, 0x066F},
             {0x0671, 0x06D3},
@@ -252,7 +218,7 @@ function ESX.IsValidLocaleString(str, allowDigits)
             {0x0750, 0x077F},
             {0x08A0, 0x08BD}
         },
-        ["zh-cn"] ={ {0x4E00, 0x9FFF} } -- CJK
+        ["zh-cn"] ={ {0x4E00, 0x9FFF} }
     }
 
     local validRanges = { table.unpack(defaultRanges) }

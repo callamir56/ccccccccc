@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Reppu %s / %s",
     ["use"] = "Käytä",
     ["give"] = "Anna",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Et voi kerätä sitä, koska reppusi on täynnä",
     ["threw_pickup_prompt"] = "Paina E kerätäksesi",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Avaa reppu",
 
-    -- Salary related
     ["received_salary"] = "Vastaanotit palkkaa: $%s",
     ["received_help"] = "Vastaanotit valtion tukea: $%s",
     ["company_nomoney"] = "Yrityksellä jolle teet töitä ei ole varaa maksaa palkkaasi",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "Et voi antaa ajoneuvossa olevalle mitään",
     ["not_in_vehicle"] = "Toimintoa ei voida suorittaa, pelaaja ei ole ajoneuvossa",
 
-    -- Commands
     ["command_car"] = "Luo ajoneuvo",
     ["command_car_car"] = "Ajoneuvon nimi tai hash",
     ["command_cardel"] = "Poistaa ajoneuvon läheltä",
@@ -110,17 +108,14 @@ return {
     ["command_giveammo_weapon"] = "Aseen nimi",
     ["command_giveammo_ammo"] = "Ammusten määrä",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = "",
     ["locale_currency"] = "€%s",
 
-    -- Drug Wars DLC
     ["weapon_candycane"] = "Karkkitanko",
     ["weapon_acidpackage"] = "Happo pakkaus",
     ["weapon_pistolxm3"] = "WM 29 Pistooli",
     ["weapon_railgunxm3"] = "Raidetykki",
 
-    -- Weapons
     ["weapon_knife"] = "Veitsi",
     ["weapon_nightstick"] = "Pamppu",
     ["weapon_hammer"] = "Vasara",
@@ -197,7 +192,6 @@ return {
     ["weapon_doubleaction"] = "Double action revolveri",
     ["weapon_heavyrifle"] = "Raskas kivääri",
 
-    -- Weapon Components
     ["component_clip_default"] = "Oletus lipas",
     ["component_clip_extended"] = "Paranneltu lipas",
     ["component_clip_drum"] = "Rumpulipas",
@@ -209,7 +203,6 @@ return {
     ["component_grip"] = "Kahva",
     ["component_luxary_finish"] = "Luksus ulkokuori",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "Ammukset(s)",
     ["ammo_shells"] = "Hylsy(s)",
     ["ammo_charge"] = "Lataa",
@@ -229,7 +222,6 @@ return {
     ["ammo_flare"] = "Valoraketti(s)",
     ["ammo_flaregun"] = "Valoraketti(s)",
 
-    -- Weapon Tints
     ["tint_default"] = "Oletus ulkokuori",
     ["tint_green"] = "Vihreä ulkokuori",
     ["tint_gold"] = "Kultainen ulkokuori",
@@ -238,7 +230,6 @@ return {
     ["tint_lspd"] = "Sininen ulkokuori",
     ["tint_orange"] = "Oranssi ulkokuori",
     ["tint_platinum"] = "Platina ulkokuori",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "klassinen musta",
     ["tint_classic_gray"] = "klassinen harmaa",
     ["tint_classic_two_tone"] = "klassinen kaksivärinen",

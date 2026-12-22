@@ -1,10 +1,11 @@
+--FIX CREATE Team DevKarimi
+
 Config = {}
 
 local txAdminLocale = GetConvar("txAdmin-locale", "en")
 local esxLocale = GetConvar("esx:locale", "invalid")
 Config.Locale = (esxLocale ~= "invalid") and esxLocale or (txAdminLocale ~= "custom" and txAdminLocale) or "en"
 
--- For ox inventory, this will automatically be adjusted, do not change! For other inventories, leave as false unless specifically instructed to change.
 Config.CustomInventory = false
 
 Config.Accounts = {
@@ -24,14 +25,10 @@ Config.Accounts = {
 
 Config.StartingAccountMoney = { bank = 5000 }
 
-Config.StartingInventoryItems = false -- table/false
+Config.StartingInventoryItems = false
 
-Config.DefaultSpawns = { -- If you want to have more spawn positions and select them randomly uncomment commented code or add more locations
+Config.DefaultSpawns = {
     { x = 222.2027, y = -864.0162, z = 30.2922, heading = 1.0 },
-    --{x = 224.9865, y = -865.0871, z = 30.2922, heading = 1.0},
-    --{x = 227.8436, y = -866.0400, z = 30.2922, heading = 1.0},
-    --{x = 230.6051, y = -867.1450, z = 30.2922, heading = 1.0},
-    --{x = 233.5459, y = -868.2626, z = 30.2922, heading = 1.0}
 }
 
 Config.AdminGroups = {
@@ -39,37 +36,34 @@ Config.AdminGroups = {
     ["admin"] = true,
 }
 
-Config.ValidCharacterSets = { -- Only enable additional charsets if your server is multilingual. By default everything is false.
-    ['el'] = false, -- Greek
-    ['sr'] = false, -- Cyrillic
-    ['he'] = false, -- Hebrew
-    ['ar'] = false, -- Arabic
-    ['zh-cn'] = false -- Chinese, Japanese, Korean
+Config.ValidCharacterSets = {
+    ['el'] = false,
+    ['sr'] = false,
+    ['he'] = false,
+    ['ar'] = false,
+    ['zh-cn'] = false
 }
 
-Config.EnablePaycheck = true -- enable paycheck
-Config.LogPaycheck = false -- Logs paychecks to a nominated Discord channel via webhook (default is false)
-Config.EnableSocietyPayouts = false -- pay from the society account that the player is employed at? Requirement: esx_society
-Config.MaxWeight = 24 -- the max inventory weight without a backpack
-Config.PaycheckInterval = 7 * 60000 -- how often to receive paychecks in milliseconds
-Config.SaveDeathStatus = true -- Save the death status of a player
-Config.EnableDebug = false -- Use Debug options?
+Config.EnablePaycheck = true
+Config.LogPaycheck = false
+Config.EnableSocietyPayouts = false
+Config.MaxWeight = 24
+Config.PaycheckInterval = 7 * 60000
+Config.SaveDeathStatus = true
+Config.EnableDebug = false
 
-Config.DefaultJobDuty = true -- A players default duty status when changing jobs
-Config.OffDutyPaycheckMultiplier = 0.5 -- The multiplier for off duty paychecks. 0.5 = 50% of the on duty paycheck
+Config.DefaultJobDuty = true
+Config.OffDutyPaycheckMultiplier = 0.5
 
 Config.Multichar = GetResourceState("esx_multicharacter") ~= "missing"
-Config.Identity = true -- Select a character identity data before they have loaded in (this happens by default with multichar)
-Config.DistanceGive = 4.0 -- Max distance when giving items, weapons etc.
+Config.Identity = true
+Config.DistanceGive = 4.0
 
-Config.AdminLogging = false -- Logs the usage of certain commands by those with group.admin ace permissions (default is false)
+Config.AdminLogging = false
 
--------------------------------------
--- DO NOT CHANGE BELOW THIS LINE !!!
--------------------------------------
 if GetResourceState("ox_inventory") ~= "missing" then
     Config.CustomInventory = "ox"
 end
 
-Config.EnableDefaultInventory = Config.CustomInventory == false -- Display the default Inventory ( F2 )
+Config.EnableDefaultInventory = Config.CustomInventory == false
 Config.Identifier = GetConvar("esx:identifier", "hwid")

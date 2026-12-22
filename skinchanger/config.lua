@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Config = {}
 
 Config.Locale = GetConvar("esx:locale", "en")

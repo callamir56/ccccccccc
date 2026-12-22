@@ -1,3 +1,4 @@
+--FIX CREATE Team DevKarimi
 
 local NOTIFY_TYPES = {
     INFO = "^5[%s]^7-^6[INFO]^7 %s",
@@ -38,10 +39,6 @@ local function notify(notifyType,resourceName,message,...)
     return print(NOTIFY_TYPES[notifyType]:format(resourceName,formattedMessage))
 end
 
---- Create Job at Runtime
---- @param name string
---- @param label string
---- @param grades table
 function ESX.CreateJob(name, label, grades)
     local currentResourceName = GetInvokingResource()
     local success = false

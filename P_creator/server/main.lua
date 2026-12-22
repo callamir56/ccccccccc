@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 local saveLocks = {}
 local persistFullNeeds
 local giveStarterItems
@@ -9,15 +11,6 @@ local function log(message)
 end
 
 
--- Database layer notes (oxmysql):
--- * Use positional "?" placeholders with an array of parameters. The
---   "@name" syntax is mysql-async syntax; oxmysql silently drops "@name"
---   parameters (named-placeholders only understands ":name"), so every
---   "@param" query matched nothing / wrote NULLs.
--- * oxmysql does NOT call the callback at all when a query fails, unless
---   callback errors are enabled (see "mysql_option 'return_callback_errors'"
---   in fxmanifest.lua). The timeout below turns that silent hang into a
---   proper failure instead of leaving the player stuck forever.
 local DB_TIMEOUT_MS = 8000
 
 local function dbCall(kind, query, params, callback, convert)
@@ -73,9 +66,6 @@ local function dbCall(kind, query, params, callback, convert)
         elseif kind == 'insert' and MySQL and MySQL.Async and MySQL.Async.insert then
             MySQL.Async.insert(query, params, onResult)
         elseif GetResourceState('oxmysql') == 'started' then
-            -- Call the export the same way oxmysql's own MySQL.lua does and
-            -- pass isPromise=true so SQL errors are reported to the callback
-            -- instead of only being logged (and swallowed) by oxmysql.
             local oxmysql = exports.oxmysql
             oxmysql[kind](nil, query, params, onResult, RESOURCE_NAME, true)
         else
@@ -100,9 +90,6 @@ local function dbUpdate(query, params, callback)
     end)
 end
 
--- Functions on es_extended's shared object and xPlayer come from another
--- resource, so they arrive as callable tables, not as Lua functions. A plain
--- type(x) == 'function' check is always false for them.
 local function isCallable(value)
     return type(value) == 'function'
         or (type(value) == 'table' and rawget(value, '__cfx_functionReference') ~= nil)
@@ -165,8 +152,6 @@ local function fetchUserRows(source, xPlayer, callback)
     local function trySuffix(index)
         local candidate = candidates[index]
         if not candidate then
-            -- No row found is not a database failure (new player); only an
-            -- ambiguous suffix match is reported as success=false.
             callback({}, getIdentifier(xPlayer), not ambiguousSuffix)
             return
         end
@@ -237,13 +222,10 @@ local function fetchUserRows(source, xPlayer, callback)
     tryExact()
 end
 
--- ESX helper: the identifier ESX uses may differ from the raw identifiers
--- (that is how users rows get split), so prefer xPlayer when available.
 local cachedESX
 local function getESX()
     if cachedESX then return cachedESX end
 
-    -- Only cache success: es_extended may simply not have started yet.
     if GetResourceState('es_extended') ~= 'started' then return nil end
 
     local ok, esx = pcall(function()
@@ -254,7 +236,6 @@ local function getESX()
     return cachedESX
 end
 
--- Function references die with the resource that created them.
 AddEventHandler('onResourceStop', function(resource)
     if resource == 'es_extended' then cachedESX = nil end
 end)
@@ -269,10 +250,6 @@ local function getXPlayer(playerId)
     return nil
 end
 
--- Collects EVERY users row that belongs to this player (all identifiers),
--- so skin writes land on the ESX-active row too instead of only on the row
--- that registration happened to create. Suffix matches are only accepted
--- when they resolve to a single distinct identifier.
 local function collectOwnedUserRows(source, xPlayer, callback)
     local candidates = getIdentifierCandidates(source, xPlayer)
     local rowsByIdentifier = {}
@@ -480,8 +457,6 @@ RegisterNetEvent('jade_creator:save', function(rawSkin, firstTime)
             log(('WARNING: saving skin on all %d users rows owned by this player without deleting data.'):format(#rows))
         end
 
-        -- Save the skin to EVERY row the player owns so whichever row the
-        -- framework loads (ESX may use a different identifier) has it.
         local remaining = #rows
         local failures = 0
 
@@ -521,8 +496,6 @@ RegisterNetEvent('jade_creator:save', function(rawSkin, firstTime)
     end)
 end)
 
--- The users row is keyed on xPlayer.identifier, so wait for ESX to load the
--- player before looking for their skin.
 local function waitForXPlayer(playerId)
     local xPlayer = getXPlayer(playerId)
     for _ = 1, 16 do

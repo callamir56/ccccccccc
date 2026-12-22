@@ -1,18 +1,17 @@
+//FIX CREATE Team DevKarimi
+
 const box = document.getElementById('registerBox');
 const yearSelect = document.getElementById('birthYear');
 const monthSelect = document.getElementById('birthMonth');
 const daySelect = document.getElementById('birthDay');
 const form = document.getElementById('identityForm');
 
-// FiveM CEF serves resource assets from its cfx-nui origin; use that explicit
-// origin instead of relying on relative URL resolution inside the game.
 const nuiResource = typeof GetParentResourceName === 'function' ? GetParentResourceName() : null;
 if (nuiResource) {
     document.getElementById('brandLogo').src = `https://cfx-nui-${nuiResource}/html/img/persian-vice-logo.png?v=3`;
     document.getElementById('characterArt').src = `https://cfx-nui-${nuiResource}/html/img/registration-characters.png?v=3`;
 }
 
-// Handy browser preview without changing FiveM's normal NUI visibility behavior.
 if (new URLSearchParams(window.location.search).has('preview')) {
     document.body.classList.add('preview-mode');
 }
@@ -28,7 +27,6 @@ for (let day = 1; day <= 31; day++) {
     daySelect.add(new Option(String(day).padStart(2, '0'), String(day).padStart(2, '0')));
 }
 
-// Show / hide via NUI message
 function setUI(show) {
     box.classList.toggle('visible', show);
     document.body.classList.toggle('has-ui', show);

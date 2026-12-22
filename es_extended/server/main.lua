@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 SetMapName("San Andreas")
 SetGameType("ESX Legacy")
 
@@ -47,12 +49,6 @@ end
 
 local IDENTIFIER_MISSING = "[ESX] identifier-missing\nNo hardware token or license was found for your account."
 
---- The identifier ESX keys `users` rows on. Other resources must read it from
---- xPlayer.identifier instead of building their own, or one player ends up with
---- two rows. It stays the first hardware token, so existing rows keep matching
---- (the esx:identifier convar does not change it).
----@param playerId number|string
----@return string?
 function ESX.GetIdentifier(playerId)
     if GetConvarInt("sv_fxdkMode", 0) == 1 then
         return "ESX-DEBUG-LICENCE"
@@ -65,8 +61,6 @@ function ESX.GetIdentifier(playerId)
         return tokens[1]
     end
 
-    -- No hardware token: use the license. Never make an identifier up, a
-    -- random or time-based one creates a new users row on every join.
     return GetPlayerIdentifierByType(playerId, "license")
 end
 
@@ -201,7 +195,6 @@ function loadESXPlayer(identifier, playerId, isNew)
         dateofbirth = "01/01/2000",
         height = 120,
         dead = false,
-        -- اضافه شده برای مدیریت بهتر jobObject و gradeObject
         job = {},
         skin = {},
         metadata = {},
@@ -210,7 +203,6 @@ function loadESXPlayer(identifier, playerId, isNew)
 
     local result = MySQL.prepare.await(loadPlayer, { identifier })
 
-    -- Accounts
     local accounts = result.accounts
     accounts = (accounts and accounts ~= "") and json.decode(accounts) or {}
 
@@ -227,10 +219,8 @@ function loadESXPlayer(identifier, playerId, isNew)
         }
     end
 
-    -- SSN
     userData.ssn = result.ssn
 
-    -- Job
     local job, grade = result.job, tostring(result.job_grade)
 
     if not ESX.DoesJobExist(job, grade) then
@@ -238,57 +228,48 @@ function loadESXPlayer(identifier, playerId, isNew)
         job, grade = "unemployed", "0"
     end
 
-    -- مدیریت jobObject با چک ایمنی اضافه شده
     local jobObject = ESX.Jobs[job]
-    local gradeObject = nil -- مقدار اولیه برای gradeObject
+    local gradeObject = nil
 
     if not jobObject then
         print(("[^3ERROR^7] Job '%s' not found in ESX.Jobs. Attempting to use 'unemployed'."):format(job))
         jobObject = ESX.Jobs["unemployed"]
-        grade = "0" -- در صورت نبودن شغل اصلی، گرید را به 0 (unemployed) تغییر می‌دهیم
+        grade = "0"
     end
 
-    -- حالا که jobObject را داریم (یا default unemployment)، gradeObject را پیدا می‌کنیم
     if jobObject and jobObject.grades then
         gradeObject = jobObject.grades[grade]
         if not gradeObject then
             print(("[^3WARNING^7] Grade '%s' not found for job '%s'. Defaulting to unemployed grade."):format(grade, job))
-            -- اگر گرید پیدا نشد، سعی می‌کنیم گرید پیش‌فرض unemployment را پیدا کنیم
             gradeObject = ESX.Jobs["unemployed"].grades["0"]
-            grade = "0" -- مطمئن می‌شویم که گرید هم به 0 تغییر کند
+            grade = "0"
         end
     else
-        -- اگر خود jobObject (حتی unemployment) پیدا نشد یا grades نداشت، یک خطای بحرانی ثبت می‌کنیم
         print(("[^1CRITICAL^0] Could not find jobObject or jobObject.grades for job '%s' and grade '%s'. Player data might be incomplete."):format(job, grade))
-        -- مقادیر پیش‌فرض برای جلوگیری از خطاهای بیشتر
         jobObject = { id = 0, name = "unemployed", label = "unemployed", grades = { ["0"] = { name = "unemployed", label = "unemployed", salary = 0, skin_male = '{}', skin_female = '{}' }}}
         gradeObject = jobObject.grades["0"]
         grade = "0"
     end
 
-    -- اطمینان از اینکه gradeObject همیشه مقدار معتبر دارد
     if not gradeObject then
         print(("[^1CRITICAL^0] Could not retrieve a valid gradeObject for job '%s', grade '%s'. Using placeholder data."):format(job, grade))
         gradeObject = { name = "unemployed", label = "unemployed", salary = 0, skin_male = '{}', skin_female = '{}' }
     end
 
-    -- پر کردن userData.job با اطمینان از وجود مقادیر
     userData.job = {
         id = jobObject.id or 0,
         name = jobObject.name or "unemployed",
         label = jobObject.label or "unemployed",
 
-        grade = tonumber(grade) or 0, -- اطمینان از عددی بودن گرید
+        grade = tonumber(grade) or 0,
         grade_name = gradeObject.name or "unemployed",
         grade_label = gradeObject.label or "unemployed",
         grade_salary = gradeObject.salary or 0,
 
-        -- استفاده از json.decode با مدیریت خطا
         skin_male = gradeObject.skin_male and json.decode(gradeObject.skin_male) or {},
         skin_female = gradeObject.skin_female and json.decode(gradeObject.skin_female) or {},
     }
 
-    -- Inventory
     if not Config.CustomInventory then
         local inventory = (result.inventory and result.inventory ~= "") and json.decode(result.inventory) or {}
 
@@ -310,20 +291,15 @@ function loadESXPlayer(identifier, playerId, isNew)
             return a.label < b.label
         end)
     elseif result.inventory and result.inventory ~= "" then
-        -- اگر Inventory سفارشی باشد، آن را مستقیماً از دیتابیس بارگذاری می‌کنیم
-        -- توجه: باید اطمینان حاصل شود که فرمت JSON آن معتبر است
         userData.inventory = json.decode(result.inventory) or {}
     end
 
-    -- Group
-    
     if result.group and result.group ~= "" then
         userData.group = result.group
     else
         userData.group = "user"
     end
 
-    -- Loadout
     if not Config.CustomInventory then
         if result.loadout and result.loadout ~= "" then
 
@@ -344,23 +320,18 @@ function loadESXPlayer(identifier, playerId, isNew)
         end
     end
 
-    -- Position
     userData.coords = json.decode(result.position) or Config.DefaultSpawns[ESX.Math.Random(1,#Config.DefaultSpawns)]
 
-    -- Skin
     userData.skin = (result.skin and result.skin ~= "") and json.decode(result.skin) or { sex = userData.sex == "f" and 1 or 0 }
 
-    -- Metadata
     userData.metadata = (result.metadata and result.metadata ~= "") and json.decode(result.metadata) or {}
 
-    -- xPlayer Creation
     local xPlayer = CreateExtendedPlayer(playerId, identifier, userData.ssn, userData.group, userData.accounts, userData.inventory, userData.weight, userData.job, userData.loadout, GetPlayerName(playerId), userData.coords, userData.metadata)
 
     GlobalState["playerCount"] = GlobalState["playerCount"] + 1
     ESX.Players[playerId] = xPlayer
     Core.playersByIdentifier[identifier] = xPlayer
 
-    -- Identity
     if result.firstname and result.firstname ~= "" then
         userData.firstName = result.firstname
         userData.lastName = result.lastname
@@ -413,9 +384,8 @@ AddEventHandler("chatMessage", function(playerId, _, message)
     end
 end)
 
----@param reason string
 AddEventHandler("playerDropped", function(reason)
-    onPlayerDropped(source --[[@as number]], reason)
+    onPlayerDropped(source  , reason)
 end)
 
 AddEventHandler("esx:playerLoaded", function(_, xPlayer, isNew)
@@ -624,7 +594,6 @@ if not Config.CustomInventory then
             end
 
             local _, weaponObject = ESX.GetWeapon(itemName)
-            -- luacheck: ignore weaponPickupLabel
             local weaponPickupLabel = ""
             local components = ESX.Table.Clone(weapon.components)
             xPlayer.removeWeapon(itemName)
@@ -816,7 +785,6 @@ AddEventHandler("onResourceStart", function(key)
         StopResource(key)
         error(("WE STOPPED A RESOURCE THAT WILL BREAK ^1ESX^1, PLEASE REMOVE ^5%s^1"):format(key))
     end
-    -- luacheck: ignore
     if not SetEntityOrphanMode then
         CreateThread(function()
             while true do

@@ -1,3 +1,5 @@
+--FIX CREATE Team DevKarimi
+
 Config.DiscordLogs = {
     Webhooks = {
         default = "",
@@ -8,7 +10,7 @@ Config.DiscordLogs = {
         Paycheck = "",
     },
 
-    Colors = { -- https://www.spycolor.com/
+    Colors = {
         default = 14423100,
         blue = 255,
         red = 16711680,

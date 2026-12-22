@@ -1,5 +1,6 @@
+--FIX CREATE Team DevKarimi
+
 return {
-    -- Inventory
     ["inventory"] = "Inventory ( Weight %s / %s )",
     ["use"] = "Use",
     ["give"] = "Give",
@@ -37,10 +38,8 @@ return {
     ["threw_cannot_pickup"] = "Inventory is full, Cannot Pickup!",
     ["threw_pickup_prompt"] = "Press E to Pickup",
 
-    -- Key mapping
     ["keymap_showinventory"] = "Show Inventory",
 
-    -- Salary related
     ["received_salary"] = "You have been paid: $%s",
     ["received_help"] = "You have been paid your welfare check: $%s",
     ["company_nomoney"] = "the company you're employeed at is too poor to pay out your salary",
@@ -54,7 +53,6 @@ return {
     ["in_vehicle"] = "Cannot Perform Action, Player is in a vehicle",
     ["not_in_vehicle"] = "Cannot Perform Action, Player isn't in a vehicle",
 
-    -- Commands
     ["command_bring"] = "Bring player to you",
     ["command_car"] = "Spawn a vehicle",
     ["command_car_car"] = "Vehicle model or hash",
@@ -129,13 +127,9 @@ return {
     ["enabled"] = "~g~enabled~s~",
     ["disabled"] = "~r~disabled~s~",
 
-    -- Locale settings
     ["locale_digit_grouping_symbol"] = ",",
     ["locale_currency"] = "£%s",
 
-    -- Weapons
-
-    -- Melee
     ["weapon_dagger"] = "Dagger",
     ["weapon_bat"] = "Bat",
     ["weapon_battleaxe"] = "Battle Axe",
@@ -154,7 +148,6 @@ return {
     ["weapon_stone_hatchet"] = "Stone Hatchet",
     ["weapon_switchblade"] = "Switchblade",
 
-    -- Handguns
     ["weapon_appistol"] = "AP Pistol",
     ["weapon_ceramicpistol"] = "Ceramic Pistol",
     ["weapon_combatpistol"] = "Combat Pistol",
@@ -175,7 +168,6 @@ return {
     ["weapon_raypistol"] = "Up-N-Atomizer",
     ["weapon_vintagepistol"] = "Vintage Pistol",
 
-    -- Shotguns
     ["weapon_assaultshotgun"] = "Assault Shotgun",
     ["weapon_autoshotgun"] = "Auto Shotgun",
     ["weapon_bullpupshotgun"] = "Bullpup Shotgun",
@@ -187,7 +179,6 @@ return {
     ["weapon_pumpshotgun_mk2"] = "Pump Shotgun MK2",
     ["weapon_sawnoffshotgun"] = "Sawed Off Shotgun",
 
-    -- SMG & LMG
     ["weapon_assaultsmg"] = "Assault SMG",
     ["weapon_combatmg"] = "Combat MG",
     ["weapon_combatmg_mk2"] = "Combat MG MK2",
@@ -202,7 +193,6 @@ return {
     ["weapon_raycarbine"] = "Unholy Hellbringer",
     ["weapon_tecpistol"] = "Tactical SMG",
 
-    -- Rifles
     ["weapon_advancedrifle"] = "Advanced Rifle",
     ["weapon_assaultrifle"] = "Assault Rifle",
     ["weapon_assaultrifle_mk2"] = "Assault Rifle MK2",
@@ -217,14 +207,12 @@ return {
     ["weapon_heavyrifle"] = "Heavy Rifle",
     ["weapon_battlerifle"] = "Battle Rifle",
 
-    -- Sniper
     ["weapon_heavysniper"] = "Heavy Sniper",
     ["weapon_heavysniper_mk2"] = "Heavy Sniper MK2",
     ["weapon_marksmanrifle"] = "Marksman Rifle",
     ["weapon_marksmanrifle_mk2"] = "Marksman Rifle MK2",
     ["weapon_sniperrifle"] = "Sniper Rifle",
 
-    -- Heavy / Launchers
     ["weapon_compactlauncher"] = "Compact Launcher",
     ["weapon_firework"] = "Firework Launcher",
     ["weapon_grenadelauncher"] = "Grenade Launcher",
@@ -234,22 +222,18 @@ return {
     ["weapon_rpg"] = "Rocket Launcher",
     ["weapon_rayminigun"] = "Widowmaker",
 
-    -- Criminal Enterprises DLC
     ["weapon_metaldetector"] = "Metal Detector",
     ["weapon_precisionrifle"] = "Precision Rifle",
     ["weapon_tactilerifle"] = "Service Carbine",
 
-    -- Drug wars dlc
     ["weapon_candycane"] = "Candycane",
     ["weapon_acidpackage"] = "Acid Package",
     ["weapon_pistolxm3"] = "Pistol8 x3m",
     ["weapon_railgunxm3"] = "Railgun",
 
-    -- Chop Shop DLC
     ["weapon_snowlauncher"] = "Snow Launcher",
     ["weapon_hackingdevice"] = "Hacking Device",
 
-    -- Bottom Dollar Bounties DLC
     ["weapon_stunrod"] = "The Shocker",
 	
 	['weapon_m1'] = 'M1',
@@ -257,7 +241,6 @@ return {
 	['weapon_m19'] = 'Bereta M19',
 
 
-    -- Thrown
     ["weapon_ball"] = "Baseball",
     ["weapon_bzgas"] = "BZ Gas",
     ["weapon_flare"] = "Flare",
@@ -271,7 +254,6 @@ return {
     ["weapon_stickybomb"] = "Sticky Bomb",
     ["weapon_smokegrenade"] = "Tear Gas",
 
-    -- Special
     ["weapon_fireextinguisher"] = "Fire Extinguisher",
     ["weapon_digiscanner"] = "Digital Scanner",
     ["weapon_garbagebag"] = "Garbage Bag",
@@ -279,7 +261,6 @@ return {
     ["gadget_nightvision"] = "Night Vision",
     ["gadget_parachute"] = "parachute",
 
-    -- Weapon Components
     ["component_knuckle_base"] = "base Model",
     ["component_knuckle_pimp"] = "the Pimp",
     ["component_knuckle_ballas"] = "the Ballas",
@@ -368,7 +349,6 @@ return {
     ["component_shells_hollowpoint"] = "flechette Shells",
     ["component_shells_explosive"] = "explosive Slug Shells",
 
-    -- Weapon Ammo
     ["ammo_rounds"] = "round(s)",
     ["ammo_shells"] = "shell(s)",
     ["ammo_charge"] = "charge",
@@ -388,7 +368,6 @@ return {
     ["ammo_flare"] = "flare(s)",
     ["ammo_flaregun"] = "flare(s)",
 
-    -- Weapon Tints
     ["tint_default"] = "default skin",
     ["tint_green"] = "green skin",
     ["tint_gold"] = "gold skin",
@@ -397,7 +376,6 @@ return {
     ["tint_lspd"] = "blue skin",
     ["tint_orange"] = "orange skin",
     ["tint_platinum"] = "platinum skin",
-    -- MK2 Weapon Tints
     ["tint_classic_black"] = "classic black",
     ["tint_classic_gray"] = "classic gray",
     ["tint_classic_two_tone"] = "classic two-tone",
