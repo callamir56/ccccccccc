@@ -144,7 +144,7 @@ AddStateBagChangeHandler("VehicleProperties", nil, function(bagName, _, value)
         Wait(200)
         tries = tries + 1
         if tries > 20 then
-            return error(("Invalid entity - ^5%s^7!"):format(netId))
+            return
         end
     end
 
